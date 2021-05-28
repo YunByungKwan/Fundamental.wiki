@@ -164,7 +164,10 @@ sp: 텍스트에 적용하기 위해 만들어진 단위입니다. sp는 안드�
 LMK(Low Memory Killer)는 안드로이드에서 가용 메모리가 설정된 Threshold 이하로 떨어지게 되면 우선순 위에 따라서 프로세스를 종료시키는 역할을 합니다.
 <br>
 <B>안드로이드에서 레이아웃이 그려지는 과정에 대해 설명</B><br>
-Activity가 포커스를 얻게 되면 시스템은 Activity의 Root Node를 요청합니다. (setContentView에 세팅한 레이아웃이 Root Node) View는 레이아웃의 Root Node를 시작으로 레이아웃 트리를 순회하면서 View를 그리기 시작합니다. 이때, View를 그리는 과정은 Measure[메져]->Layout->Draw 3단계로 진행이 됩니다. 측정(Measure) 단계에서 뷰의 크기를 측정하고, 레이아웃(Layout) 단계에서 뷰의 크기와 위치를 결정하고, 그리기(Draw) 단계에서 뷰를 화면에 그립니다.<br>
+Activity가 포커스를 얻게 되면 시스템은 Activity의 Root Node를 요청합니다. (setContentView에 세팅한 레이아웃이 Root Node)<br>
+View는 레이아웃의 Root Node를 시작으로 레이아웃 트리를 순회하면서 View를 그리기 시작합니다.<br>
+View를 그리는 과정은 Measure[메져]->Layout->Draw 3단계로 진행이 됩니다.<br>
+측정(Measure) 단계에서 뷰의 크기를 측정하고, 레이아웃(Layout) 단계에서 뷰의 크기와 위치를 결정하고, 그리기(Draw) 단계에서 뷰를 화면에 그립니다.<br>
 <br>
 <B>View와 ViewGroup의 차이점에 대해서 설명</B><br>
 View는 Button, EditText, TextView와 같이 안드로이드에서 UI를 구성하는 기본 요소를 말합니다.<br>
