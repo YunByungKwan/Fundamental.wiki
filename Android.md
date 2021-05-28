@@ -161,7 +161,7 @@ sp: 텍스트에 적용하기 위해 만들어진 단위입니다. sp는 안드�
 그리고 대기 상태의 스레드를 유지해서 스레드 종료/생성 오버헤드를 줄일 수 있습니다.<br>
 <br>
 <B>LMK(Low Memory Killer)에 대해 설명</B><br>
-LMK(Low Memory Killer)는 안드로이드에서 가용 메모리가 설정된 Threshold 이하로 떨어지게 되면 우선순 위에 따라서 프로세스를 종료시키는 역할을 합니다.
+LMK(Low Memory Killer)는 가용 메모리가 설정된 Threshold 이하로 떨어지게 되면, 우선순위에 따라서 프로세스를 종료시키는 역할을 합니다.<br>
 <br>
 <B>안드로이드에서 레이아웃이 그려지는 과정에 대해 설명</B><br>
 Activity가 포커스를 얻게 되면 시스템은 Activity의 Root Node를 요청합니다. (setContentView에 세팅한 레이아웃이 Root Node)<br>
