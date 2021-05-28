@@ -87,13 +87,10 @@ onDestroy()가 호출되는 경우는 finish() 메서드가 호출되는 경우 
 <br>
 <B>액티비티의 launch mode에 대해 설명</B><br>
 Launch mode는 호출자 액티비티(호출하는 액티비티), 피호출자 액티비티(불려지는 액티비티)가 있을 때, 피호출자 액티비티에 적용하는 속성으로 4가지가 있습니다.<br>
-- standard: 태스크의 TopActivity에 매번 새로운 액티비티 인스턴스를 생성해서 호출자 액티비티가 Intent를 전달합니다.
-- singleTop: 피호출자 액티비티가 태스크의 TopActivity에 이미 있는 경우 onNewIntent() 메서드로 호출자 액티비티가 Intent를 전달합니다. (TopActivity에 없을 때는 standard와 동일.)
-   (onNewIntent는 onCreate처럼 override하는 함수이고 onNewIntent -> onResume으로 넘어감)
-- singleTask: 들어갈 태스크가 있을 때, 동일 인스턴스가 있으면 onNewIntent(), 없으면 인스턴스를 생성합니다. 그리고 들어갈 태스크가 없다면 새로운 태스크를 생성합니다.
-   (태스크에 인스턴스가 이미 있으면 그 위에 쌓인걸 다 날려버림)
-- singleInstance: 태스크에 해당 액티비티 인스턴스가 1개뿐이며 태스크의 유일한 액티비티이다.
-   (인스턴스가 이미 있으면 새로운 태스크에 들어가고 다른 액티비티는 원래 태스크에 쌓임)
+- standard: 태스크의 TopActivity에 매번 새로운 액티비티 인스턴스를 생성합니다.<br>
+- singleTop: 태스크의 TopActivity에 이미 있는 경우 onNewIntent() 메서드로 호출자 액티비티가 Intent를 전달합니다. TopActivity에 없을 때는 standard와 동일합니다. (onNewIntent는 onCreate처럼 override하는 함수이고 onNewIntent -> onResume으로 넘어감)<br>
+- singleTask: A의 launchMode가 singleTask이고, A B C A 순서대로 호출했을 경우, A만 남게 됩니다.<br>
+- singleInstance: A의 launchMode가 singleInstance이고, A B C A를 호출했을 경우, B C/ A로 두개의 태스크가 됩니다.<br>
 <br>
 <B>taskAffinity에 대해서 설명</B><br>
 액티비티가 관련된 태스크에 들어갈 때 참고하는 값입니다. 별도로 지정하지 않으면 앱의 패키지명이 들어갑니다.<br>
@@ -173,22 +170,25 @@ View를 그리는 과정은 Measure[메져]->Layout->Draw 3단계로 진행이 �
 View는 Button, EditText, TextView와 같이 안드로이드에서 UI를 구성하는 기본 요소를 말합니다.<br>
 ViewGroup은 ConstraintLayout, LinearLayout과 같이 View 또는 ViewGroup을 포함하는 요소를 말합니다.<br>
 <br>
-<B>Display, Window, Surface, Canvas, View에 대해서 설명</B><br>
-Display는 안드로이드의 화면을 의미합니다.<br>
-Window는 1개의 Surface를 가진 틀이라고 할 수 있습니다. 어플리케이션은 Window Manager와 상호작용하면서 Window를 생성합니다. Window Manager는 각각의 Window에 대해서 Surface를 생성하고 어플리케이션에게 전달합니다. 그러면 어플리케이션은 Surface위에 화면을 그립니다. (Window 예시: Dialog, Activity, status bar 등등)
-Surface는 픽셀들을 가지고 있는 객체입니다. 2개의 버퍼를 가지고 있다.<br>
-Canvas는 실제 UI를 그리기 위한 공간으로 비트맵이 그려지는 공간입니다.<br>
-View는 UI를 구성하고 있는 요소로 Window에는 단일 뷰 계층 구조가 연결되어 있으며 모든 Window의 동작을 제공합니다.<br>
+<B>Display, Window, Surface, Canvas에 대해서 설명</B><br>
+- Display는 안드로이드의 화면을 의미합니다.<br>
+- Window는 1개의 Surface를 가진 틀이라고 할 수 있습니다. Window의 예시로는 Dialog, Activity, status bar 등이 있습니다.<br>
+- Surface는 픽셀들을 가지고 있는 객체입니다. 일반적으로 2개의 버퍼를 가지고 동작합니다.<br>
+- Canvas는 실제 UI를 그리기 위한 공간으로 비트맵이 그려지는 공간입니다.<br>
 <br>
-<B>이중 버퍼 렌더링에 대해서 설명해 주세요.</B><br>
-스크린에 출력될 화면 데이터는 프레임 버퍼에 저장되는데, 하나의 버퍼만 가지는 경우 이미지가 반복해서 그려지게 되거나, 이미지가 다 그려지지 않아도 화면 주사율 때문에 렌더링을 해야할 때, 다 그려지지 않은 프레임 버퍼가 렌더링이 되어서 이미지가 깜빡이는 Flicker 현상이 나타날 수 있습니다. 이를 해결하기 위해 프레임 버퍼에 바로 렌더링 하지 않고, 다른 버퍼를 만들어서 그 버퍼에 렌더링을 완료 하고, 다음 프레임 버퍼에 옮기는 방식을 사용하여 Flicker 현상을 해결할 수 있습니다.
+<B>Surface의 이중 버퍼 렌더링에 대해서 설명</B><br>
+스크린에 출력될 화면 데이터는 프레임 버퍼에 저장됩니다.<br>
+그런데 하나의 버퍼만 가지는 경우, 이미지를 반복해서 그리거나 다 그려지지 않은 채로 렌더링해야 될 때가 있는데<br>
+이때 깜박임 현상이 발생할 수 있습니다.<br>
+이를 해결하기 위해 프레임 버퍼에 바로 렌더링 하지 않고, 다른 버퍼를 하나 만들어서 그 버퍼에 렌더링을 완료 하고<br>
+다음 프레임 버퍼에 옮기는 방식을 사용하여 Flicker 현상을 해결할 수 있습니다.<br>
 <br>
-<B>Android의 SurfaceView에 대해서 설명해 주세요.</B><br>
-SurfaceView는 View를 상속받는 클래스로 SurfaceHolder를 이용해 데이터를 처리합니다. 그리고 보통 안드로이드의 뷰(View)는 onDraw() 메서드를 안드로이드에서 자동으로 호출해서 화면에 그리는데, SurfaceView는 UI스레드와 별도로 백그라운드 스레드를 이용해서 강제로 화면에 그립니다. 대표적으로 동영상이나 게임같이 그래픽 연산처리가 많은 곳에서 SurfaceView가 사용됩니다. SurfaceView는 더블 버퍼링 기법을 사용합니다.
-Window가 다시 뭔가를 그려야할때마다 Window의 Surface에서 작업이 수행됩니다. 만약 Surface가 잠기면 그리는데 사용할 수 있는
-Canvas가 반환이 되니다. 그럼 Draw Traversal로 인해 각 뷰를 계층적으로 Canvas에 전달하여 UI를 그리기 시작합니다.
-완료가 되면 Surface가 잠기고 방금 그린 Buffer가 포그라운드 상태로 바뀌고 Surface Flinger에 의해서 화면에 합성됩니다.
-SurfaceView기존의 뷰를 상속받으며, 그래픽처리가 빠른 View 이다. 일반적인 View는 Main Thread에서 캔버스를 그리기 때문에, 그리기를 하는 동안에는 사용자의 입력을 받을 수 없고 그로 인해 반응성이 좋지 못합니다. 그렇다고 그리는 작업을 작업 스레드에서 하고 싶어도 안드로이드 정책상 main thread 이외에서는 할 수가 없습니다. 이때 사용하는게 SurfaceView입니다. 일반 view와 달리 그리기를 onDraw를 호출하는 것이 아닌 스레드를 이용해 강제로 화면에 그려버린다. SurfaceView는 Canvas가 아닌 Surface(= 가상 메모리 화면)에 그리고 그려진 Surface를 화면에 뿌리기 때문에 게임이나 카메라 같은 높은 반응성이 필요한 UI 작업이 필요한 경우 사용할 수 있습니다SurfaceView의 구조는 Surface와 SurfaceHolder 로 구성되며, SurfaceHolder가 Surface에 미리 그리고, 이 Surface가 SurfaceView에 반영하는 구조입니다.
+<B>SurfaceView에 대해서 설명</B><br>
+게임처럼 복잡하고 빠른 그래픽 처리가 요구되는 애플리케이션에 SurfaceView가 사용됩니다.<br>
+SurfaceView는 백그라운드 스레드에서 강제로 화면을 그립니다.<br>
+SurfaceView는 Canvas가 아닌 Surface(= 가상 메모리 화면)에 그리고 그려진 Surface를 화면에 뿌리기 때문에 게임이나 카메라 같은 높은 반응성이 필요한 UI 작업이 필요한 경우 사용할 수 있습니다<br>
+SurfaceView는 더블 버퍼링 기법을 사용합니다.<br>
+SurfaceView의 구조는 Surface와 SurfaceHolder 로 구성되며, SurfaceHolder가 Surface에 미리 그리고, 이 Surface가 SurfaceView에 반영하는 구조입니다.<br>
 <br>
 <B>NDK에 대해서 설명</B><br>
 NDK는 안드로이드에서 C나 C++ 같은 네이티브 코드를 사용할 수 있도록 도와주는 툴킷입니다.<br>
@@ -198,9 +198,12 @@ Key Hash는 안드로이드 스튜디오에서 생성하는 signing key의 해�
 signing키는 PC별로 고유한 값으로 알고 있습니다.<br>
 <br>
 <B>FCM(Firebase Cloud Messaging)의 원리</B><br>
-크게 두가지 과정으로 나뉩니다.
-첫번째는 키를 얻는 과정입니다. 앱에서 Firebase서버로 Key를 요청해서 Key를 리턴받습니다. 그러면 이 Key를 서버에 전송해서 DB에 저장합니다.
-두번째는 서버에서 데이터를 전송하는 과정입니다. DB에 저장한 키를 가져와서 키값과 데이터를 Firebase 서버에 보내면 Firebase 서버에서 앱으로 데이터를 전달합니다.
+FCM은 먼저 앱에 FCM 관련 설정과 서비스를 구현합니다.<br>
+그러면 자동으로 Firebase 서버에 token을 요청하고 Firebase 서버는 앱으로 token을 전달합니다.<br>
+그러면 구현한 서비스가 실행되면서 token값을 받습니다.<br>
+보통 이 token값을 앱의 서버 DB에 저장합니다.<br>
+그리고 푸시 알림을 보내야 할 경우, 앱 서버에서 token과 데이터를 Firebase 서버로 전달합니다.<br>
+Firebase 서버에서 앱에 푸시 알림을 전송합니다.<br>
 <br>
 </div>
 </details>
