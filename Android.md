@@ -437,6 +437,10 @@ LRU알고리즘이 사용됩니다. LRU알고리즘은 가장 오랫동안 참�
 <summary>RxJava</summary>
 <div markdown="1">
 <br>
+<B>데이터 흐름을 정의한다?</B><br>
+Observable.just(1,2,3,4,5,6)에서 1 - 6까지의 데이터 흐름을 정하는 것을 말한다.<br>
+메서드 체이닝이 데이터 흐름이 아닌듯<br>
+<br>
 <B>RxJava에 대해 설명</B><br>
 RxJava는 리액티브 프로그래밍을 자바에서 할 수 있도록 도와주는 라이브러리입니다.<br>
 <br>
@@ -454,8 +458,16 @@ Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정�
 구독을 하게 되면 데이터가 발행되고 이를 관찰하고 있는 옵저버가 콜백을 받아 데이터를 처리하는 방식으로 동작하게 됩니다.<br>
 <br>
 <B>subsribeOn()과 observeOn()의 차이점에 대해서 설명</B><br>
-subscribeOn 메서드는 Observable이 연산되는 스레드를 지정하는 메서드입니다.<br>
-observeOn은 옵저버가 Observable을 관찰할 스레드를 지정하는 메서드입니다.<br>
+subscribeOn() 함수는 구독자가 Observable에 subscribe() 함수를 호출하여 구독할때 실행되는 스레드를 지정하는 함수입니다.<br>
+observeOn() 함수는 처리된 결과를 구독자에게 전달하는 스레드를 지정하는 함수입니다. observeOn()함수를 호출하면 이후 동작하는 스레드가 바뀌게 됩니다.<br>
+<br>
+<B>Computation 스케줄러와 IO 스케줄러의 차이점에 대해 설명</B><br>
+Computation 스케줄러는 CPU 갯수만큼 스레드를 생성하고, IO 스케줄러는 매번 스레드를 새로 생성합니다.<br>
+Computation 스케줄러는 일반적인 계산 작업에 사용되고, IO 스케줄러는 네트워크 통신, DB 쿼리 등에 사용됩니다.<br>
+<br>
+<B>트렘펄린 스케줄러에 대해 설명</B><br>
+트렌펄린 스케줄러는 새로운 스레드를 생성하지 않고 현재 스레드에 무한한 크기의 대기 Queue를 생성하는 스케줄러입니다.<br>
+모든 작업을 메인 스레드에서 작업하고 큐에 작업을 넣고 하나씩 실행하는 방식입니다.<br>
 <br>
 <B>RxJava의 subscribe()함수에 대해 설명</B><br>
 Observable은 subscribe()함수를 호출해야 비로소 변화한 데이터를 구독자에게 발행합니다.<br>
@@ -503,23 +515,23 @@ Flowable은 기본적으로 Observable과 같으나, 추가적으로 backpressur
 (Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)
 <br>
 <B>배압(BackPressure)에 대해 설명</B><br>
-배압은 소비자가 데이터를 소비하는 속도보다 생산자가 데이터를 생성하는 속도가 빠를때를 말합니다.
-Hot observable과 Cold observable의 차이점에 대해 설명 (RxAndroid)
-Hot Observable은 데이터 발행이 시작된 이후로 모든 구독자에게 같은 데이터를 발행합니다.
-Cold Observable은 구독(subscribe)을 요청할 때 아이템이 발행되기 시작합니다. 따라서 모든 구독자가 같은 데이터를 받음을 보장할 수 없습니다.
-(참고)
-Observable.create()
-.subscribe((data)->
-// 1
-)
-.subscribe((data)->
-// 2
-)
-Hot은 1과 2가 같은 값을 구독하지만 Cold는 다른 값을 구독함
-
-<B>RxJava의 flatMap와 map의 차이점</B><br>
-map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.
-flatMap함수는 리턴시 map()함수로 변형한 것을 merge함수에 넣어 반환합니다.
+배압은 소비자가 데이터를 소비하는 속도보다 생산자가 데이터를 생성하는 속도가 빠를때를 말합니다.<br>
+<br>
+<B>Hot observable과 Cold observable의 차이점에 대해 설명</B><br>
+Hot Observable은 구독자의 존재 여부와 상관없이 데이터를 발행하는 Observable입니다.<br>
+구독자는 Hot Observable이 발행하는 데이터를 처음부터 모두 수신할 것을 보장할 수 없습니다. (Hot Observable의 예: 키보드 이벤트, 마우스 이벤트...)<br>
+Cold Observable은 구독을 할때 아이템이 발행되는 Observable입니다. (Observable, Single, Maybe등은 다 차가운 Observable)<br>
+<br>
+<B>Subject클래스에 대해 설명</B><br>
+Subject클래스는 차가운 Observable을 뜨거운 Observable로 바꿔줍니다.<br>
+Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있어서 데이터를 발행할 수도 있고 데이터를 바로 처리할 수도 있습니다.<br>
+<br>
+<B>RxJava의 map()과 flatMap()의 차이점</B><br>
+map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
+차이점은 map()함수는 일대일로 입력값을 다른값으로 변환하지만, flatMap()함수는 일대일 혹은 일대다의 Observable을 반환합니다.<br>
+<br>
+<B>구독자(Subscriber), 옵저버(Observer), 소비자(Consumer)</B><br>
+다 데이터 수신자라고 생각하면 될듯(RxJava 문서에도 명확하게 구분하고 있진 않다고 함)<br>
 <br>
 </div>
 </details>
