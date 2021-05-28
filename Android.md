@@ -353,31 +353,29 @@ JavaScript에서 Android의 메서드를 호출하기 위해서 JavaScriptInterf
 <summary>DI(Dependency Injection)</summary>
 <div markdown="1">
 <br>
-의존성 주입(Dependency Injection)에 대해 설명
-  의존성 주입(Dependency Injection)은 다른 클래스의 인스턴스를 생성자나 필드를 통해서 주입받는 것을 말합니다.
-  Koin에 대해서 설명
-  Koin은 순수 코틀린으로 개발된 의존성 주입 라이브러리입니다. Koin은 런타임에 의존성을 주입하며 어노테이션과 리플렉션을 사용하지 않고 delegation을 통해서 의존성을 주입합니다.
-  Koin의 동작 원리에 대해 설명해 주세요.
-  Koin은 위임(delegation)을 통해서 의존성을 주입하는 것으로 알고 있습니다. 내부 DSL을 통해 설정한 객체를 의존성 주입이 필요한 곳에서 by inject()를 통해서 lazy하게 주입하는 것으로 알고 있습니다.
-  (참고….)
-  interface A { … }
-  class B: A {}
-  val b = B()
-  class C: A by b
-  ->A에서 정의하는 B의 모든 메서드를 C에 위임한다는 뜻.
-  B는 A 타입의 private 필드로 C 내에 저장되며, B에서 구현된 모든 A의 메서드는 이를 참조하는 정적 메서드로 생성된다.
-- Koin의 DSL 키워드는 뭐가 있나요.
-  크게 6가지 정도 있는 것으로 알고 있습니다. 저는 그 중에서 single과 viewModel을 사용했습니다.
-  single 키워드는 한번 생성하면 앱이 살아있는 동안 계속 사용할 수 있습니다.
-  viewModel은 viewModel 인스턴스를 생성할 때 사용됩니다.
-  (Factory 키워드는 injection이 일어날 때마다 인스턴스가 새롭게 생성됩니다.)
-- Koin의 장단점에 대해 설명
-  Koin의 장점은 프로젝트에 빠르게 적용할 수 있다는 점이 가장 크고 별도의 어노테이션을 사용하지 않기 때문에 컴파일 시간이 단축된다는 장점이 있습니다. 반면에 단점은 런타임에서 에러가 날 가능성이 존재한다는 것이 단점입니다.
-- Koin과 dagger의 차이는 무엇인가요
-  Dagger는 어노테이션을 통해서 컴파일타임에 의존성을 주입합니다. 그렇기 때문에 컴파일 과정이 느려질 순 있지만 런타임에 에러가 날 가능성이 적다는 장점이 있습니다. 반면에 Koin은 런타임에 의존성을 주입합니다. 그렇기 때문에 컴파일 과정에서의 오버헤드는 없지만 런타임에서 에러가 날 가능성이 존재합니다.
-- ViewModel은 어떻게 주입되나요
-  Koin으로 ViewModel을 주입하게 될 경우 by ViewModel 이라는 특별한 키워드를 사용하며 Koin이 해당 ViewModel을 ViewModelFactory에 등록하고 현재 컴포넌트와 바인딩합니다.
-
+<B>의존성 주입(Dependency Injection)에 대해 설명</B><br>
+의존성 주입(Dependency Injection)은 다른 클래스의 인스턴스를 생성자나 필드를 통해서 주입받는 것을 말합니다.<br>
+<br>
+<B>Koin에 대해서 설명</B><br>
+Koin은 순수 코틀린으로 개발된 의존성 주입 라이브러리입니다.<br>
+Koin은 런타임에 의존성을 주입하며 어노테이션과 리플렉션을 사용하지 않고 delegation을 통해서 의존성을 주입합니다.<br>
+<br>
+<B>Koin의 동작 원리에 대해 설명</B><br>
+Koin은 위임(delegation)을 통해서 의존성을 주입하는 것으로 알고 있습니다. 내부 DSL을 통해 설정한 객체를 의존성 주입이 필요한 곳에서 by inject()를 통해서 lazy하게 주입하는 것으로 알고 있습니다.<br>
+<br>
+<B>Koin의 장단점에 대해 설명</B><br>
+Koin의 장점은 프로젝트에 빠르게 적용할 수 있다는 점이 가장 크고 별도의 어노테이션을 사용하지 않기 때문에 컴파일 시간이 단축된다는 장점이 있습니다.<br>
+반면에 단점은 런타임에서 에러가 날 가능성이 존재한다는 것이 단점입니다.<br>
+<br>
+<B>Koin과 dagger의 차이점에 대해 설명</B><br>
+Dagger는 어노테이션을 통해서 컴파일타임에 의존성을 주입합니다.<br>
+그렇기 때문에 컴파일 과정이 느려질 순 있지만 런타임에 에러가 날 가능성이 적다는 장점이 있습니다.<br>
+반면에 Koin은 런타임에 의존성을 주입합니다.<br>
+그렇기 때문에 컴파일 과정에서의 오버헤드는 없지만 런타임에서 에러가 날 가능성이 존재합니다.<br>
+<br>
+<B>ViewModel은 어떻게 주입되나요</B><br>
+Koin으로 ViewModel을 주입하게 될 경우 by ViewModel 이라는 특별한 키워드를 사용하며<br>
+Koin이 해당 ViewModel을 ViewModelFactory에 등록하고 현재 컴포넌트와 바인딩합니다.<br>
 <br>
 </div>
 </details>
