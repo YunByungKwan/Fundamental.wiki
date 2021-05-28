@@ -153,10 +153,6 @@ sp: 텍스트에 적용하기 위해 만들어진 단위입니다. sp는 안드�
 <B>핸들러 쓰레드(Handler Thread)에 대해 설명</B><br>
 핸들러 스레드(Handler Thread)는 별도의 루퍼(Looper)와 메시지 큐(Message Queue)를 가지고 있는 클래스입니다. (Java의 Thread는 안드로이드의 Looper를 별도로 가지고 있지 않기 때문에 만들어짐)<br>
 <br>
-<B>ThreadPool 이란 무엇인가요 ? 몇개의 분리된 스레드에서 사용할 때 효율적으로 하는 방법은 무엇일까요 ?</B><br>
-스레드 풀은 스레드를 포함한 리소스를 제한하고 관리하는 방법을 제공합니다.<br>
-그리고 대기 상태의 스레드를 유지해서 스레드 종료/생성 오버헤드를 줄일 수 있습니다.<br>
-<br>
 <B>LMK(Low Memory Killer)에 대해 설명</B><br>
 LMK(Low Memory Killer)는 가용 메모리가 설정된 Threshold 이하로 떨어지게 되면, 우선순위에 따라서 프로세스를 종료시키는 역할을 합니다.<br>
 <br>
