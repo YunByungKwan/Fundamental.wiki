@@ -441,7 +441,8 @@ LRU알고리즘이 사용됩니다. LRU알고리즘은 가장 오랫동안 참�
 RxJava는 리액티브 프로그래밍을 자바에서 할 수 있도록 도와주는 라이브러리입니다.<br>
 <br>
 <B>Reactive 프로그래밍이 무엇인지 설명</B><br>
-리액티브 프로그래밍은 데이터의 흐름을 미리 정의하고, 데이터의 값이 변경되었을 때 이를 관찰하는 옵저버들에게 통지하는 방식으로 작동됩니다.<br>
+리액티브 프로그래밍은 데이터 흐름과 전달에 관한 프로그래밍 패러다임입니다.<br>
+데이터의 흐름을 먼저 정의하고 데이터가 변경되었을 때 연관되는 함수나 수식이 업데이트되는 방식입니다.<br>
 <br>
 <B>옵저버 패턴(Observer Pattern)에 대해서 설명</B><br>
 옵저버 패턴은 객체의 상태 변화를 관찰하는 옵저버들을 객체에 등록하고,<br>
@@ -456,8 +457,9 @@ Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정�
 subscribeOn 메서드는 Observable이 연산되는 스레드를 지정하는 메서드입니다.<br>
 observeOn은 옵저버가 Observable을 관찰할 스레드를 지정하는 메서드입니다.<br>
 <br>
-<B>RxJava에서 구독하다(subscribe)의 의미에 대해서 설명</B><br>
-데이터를 발행하는 Observable을 구독하면 데이터가 발행되었을 때의 콜백을 받아서 이를 처리할 수 있습니다.<br>
+<B>RxJava의 subscribe()함수에 대해 설명</B><br>
+Observable은 subscribe()함수를 호출해야 비로소 변화한 데이터를 구독자에게 발행합니다.<br>
+(just()함수만 호출하면 데이터를 발행하지 않음)<br>
 <br>
 <B>RxJava를 사용한 이유</B><br>
 RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드를 통해서 비동기 통신이 가능합니다.<br>
@@ -490,7 +492,7 @@ RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드�
       </tr>
 </table>
 <br>
-- Observable은 옵저버 패턴을 구현해서 상태 변화가 있을 때마다 옵저버들에게 이를 알려주는 객체입니다.<br>
+- Observable은 데이터의 변화가 발생하는 데이터 소스입니다.<br>
 - Single은 Observable의 특수한 형태로 데이터가 발행됨과 동시에 종료되는 객체입니다.<br>
 - Maybe는 Observable의 특수한 형태로 최대 1개의 데이터를 발행할 수 있으며 데이터 없이도 완료될 수 있습니다.<br>
 - Completable은 DB에 insert하거나 update하는 경우에 사용됩니다.<br>
