@@ -194,8 +194,9 @@ SurfaceView의 구조는 Surface와 SurfaceHolder 로 구성되며, SurfaceHolde
 NDK는 안드로이드에서 C나 C++ 같은 네이티브 코드를 사용할 수 있도록 도와주는 툴킷입니다.<br>
 <br>
 <B>안드로이드 key hash값에 대해서 설명</B><br>
-Key Hash는 안드로이드 스튜디오에서 생성하는 signing key의 해시값입니다.<br>
-signing키는 PC별로 고유한 값으로 알고 있습니다.<br>
+Key Hash는 앱의 signing key를 해시 함수를 거쳐 나온 해시키값을 말합니다.<br>
+signing key는 안드로이드 스튜디오 설치 후 한번이라도 빌드를 하면 자동으로 생성되는 키값이며<br>
+PC마다 고유한 값입니다.<br>
 <br>
 <B>FCM(Firebase Cloud Messaging)의 원리</B><br>
 FCM은 먼저 앱에 FCM 관련 설정과 서비스를 구현합니다.<br>
