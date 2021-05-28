@@ -245,25 +245,35 @@ AOT는 설치 공간을 더 많이 차지하고, 애플리케이션 설치 시�
 <div markdown="1">
 <br>
 <B>ViewModel의 onCleared() 함수는 Activity/Fragment 라이프 사이클 중 언제 호출될까요</B><br>
-onCleared() 함수는 Activity의 onStop() ~ onDestroy() 사이, Fragment의 onDestroyView() ~ onDestroy() 사이에 호출됩니다.
-
+onCleared() 함수는 Activity의 onStop() ~ onDestroy() 사이, Fragment의 onDestroyView() ~ onDestroy() 사이에 호출됩니다.<br>
+<br>
 <B>MVVM 패턴에 대해 설명</B><br>
-MVVM패턴은 MVP패턴에서 파생된 패턴입니다. MVVM 패턴은 비즈니스 및 프레젠테이션 로직을 UI와 완전히 분리하는데 도움이 되며 이를 통해 테스트를 쉽게 할 수 있고 유지 보수에 용이합니다. MVVM패턴은 View와 ViewModel 그리고 Model로 이루어져 있습니다.
-View는 화면에 보이는 레이아웃 구조를 담당하며 UI와 관련된 로직을 수행합니다.
-ViewModel은 View와 연결된 데이터와 명령을 구현하고 변경 알림 이벤트를 통해서 상태 변경을 View에게 알립니다.
-Model은 데이터를 가진 클래스입니다. 일반적으로 데이터를 액세스하거나 캐싱이 필요한 서비스 또는 레포지토리와 함께 사용됩니다.
-AAC의 ViewModel에 대해서 설명
-AAC의 ViewModel은 컴포넌트의 생명 주기에 따라서 상태 정보나 데이터를 관리하기 쉽게 도와주는 클래스입니다. 그래서 예를 들면 화면 회전 같은 구성 변화에도 UI와 관련된 데이터를 보존할 수 있습니다.
-
-<B>AAC의 ViewModel과 MVVM의 ViewModel은 무슨 차이가 있나요</B><br>
-먼저 AAC의 ViewModel은 컴포넌트의 생명 주기에 따른 데이터의 관리를 도와주는 클래스입니다. 그리고 MVVM의 ViewModel은 View와 연결된 데이터와 명령을 구현하고 변경 알림 이벤트를 통해서 상태 변경을 View에게 알리는 역할을 합니다. 따라서 두 ViewModel은 역할이 다르지만, AAC의 ViewModel과 LiveData 그리고 DataBinding을 이용해서 MVVM의 ViewModel을 구현할 수 있습니다.
-
-<B>MVP패턴에 대해서 설명해 주세요.</B><br>
-MVP패턴은 View와 Presenter, Model의 구조로 이루어진 패턴입니다. MVP패턴은 View를 통해 사용자 액션이 들어오면 View는 Presenter에게 데이터를 요청하고 Presenter는 Model에게 데이터를 요청합니다. Model이 Presenter에게 데이터를 응답하면 Presenter는 View에게 데이터를 응답하고 View는 사용자에게 이를 보여줍니다.
-MVP패턴의 단점은 View와 Presenter 사이의 결합도가 매우 높다는 점입니다.
-
+MVVM패턴은 MVP패턴에서 파생된 패턴입니다. MVVM 패턴은 비즈니스 및 프레젠테이션 로직을 UI와 완전히 분리하는데 도움이 되며<br>
+이를 통해 테스트를 쉽게 할 수 있고 유지 보수에 용이합니다.<br>
+MVVM패턴은 View와 ViewModel 그리고 Model로 이루어져 있습니다.<br>
+View는 화면에 보이는 레이아웃 구조를 담당하며 UI와 관련된 로직을 수행합니다.<br>
+ViewModel은 View와 연결된 데이터와 명령을 구현하고 변경 알림 이벤트를 통해서 상태 변경을 View에게 알립니다.<br>
+Model은 데이터를 가진 클래스입니다. 일반적으로 데이터를 액세스하거나 캐싱이 필요한 서비스 또는 레포지토리와 함께 사용됩니다.<br>
+<br>
+<B>AAC의 ViewModel에 대해서 설명</B><br>
+AAC의 ViewModel은 컴포넌트의 생명 주기에 따라서 상태 정보나 데이터를 관리하기 쉽게 도와주는 클래스입니다.<br>
+그래서 예를 들면 화면 회전 같은 구성 변화에도 UI와 관련된 데이터를 보존할 수 있습니다.<br>
+<br>
+<B>AAC의 ViewModel과 MVVM의 ViewModel의 차이점에 대해 설명</B><br>
+먼저 AAC의 ViewModel은 컴포넌트의 생명 주기에 따른 데이터의 관리를 도와주는 클래스입니다.<br>
+그리고 MVVM의 ViewModel은 View와 연결된 데이터와 명령을 구현하고 변경 알림 이벤트를 통해서 상태 변경을 View에게 알리는 역할을 합니다.<br>
+따라서 두 ViewModel은 역할이 다르지만, AAC의 ViewModel과 LiveData 그리고 DataBinding을 이용해서 MVVM의 ViewModel을 구현할 수 있습니다.<br>
+<br>
+<B>MVP패턴에 대해서 설명</B><br>
+MVP패턴은 View와 Presenter, Model의 구조로 이루어진 패턴입니다.<br>
+MVP패턴은 View를 통해 사용자 액션이 들어오면 View는 Presenter에게 데이터를 요청하고<br>
+Presenter는 Model에게 데이터를 요청합니다.<br>
+Model이 Presenter에게 데이터를 응답하면 Presenter는 View에게 데이터를 응답하고 View는 사용자에게 이를 보여줍니다.<br>
+MVP패턴의 단점은 View와 Presenter 사이의 결합도가 매우 높다는 점입니다.<br>
+<br>
 <B>MVP와 MVVM 패턴의 차이점에 대해서 설명</B><br>
-MVP패턴은 View와 Presenter의 의존성이 높습니다. 반면에 MVVM패턴은 View와 ViewModel의 의존성을 없앴기 때문에 각 계층을 독립적으로 모듈화해서 개발할 수 있습니다.
+MVP패턴은 View와 Presenter의 의존성이 높습니다.<br>
+반면에 MVVM패턴은 View와 ViewModel의 의존성을 없앴기 때문에 각 계층을 독립적으로 모듈화해서 개발할 수 있습니다.<br>
 <br>
 </div>
 </details>
@@ -276,9 +286,9 @@ MVP패턴은 View와 Presenter의 의존성이 높습니다. 반면에 MVVM패�
 <br>
 <B>Room에 대해 설명</B><br>
 Room은 SQLite를 좀 더 편하게 사용할 수 있는 ORM 라이브러리입니다.<br>
-
+<br>
 <B>ORM(Object Relational Mapping)에 대해 설명</B><br>
-ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데이터를 매핑시켜주는 것을 말합니다.<br>
+ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데이터를 매핑시켜 주는 것을 말합니다.<br>
 <br>
 </div>
 </details>
@@ -304,14 +314,14 @@ runnable객체를 메인 스레드로 보내서 값을 변경합니다.<br>
 <summary>DataBinding</summary>
 <div markdown="1">
 <br>
-### DataBinding에 대해서 설명
-데이터바인딩은 UI 요소와 데이터를 선언적 형식으로 결합할 수 있도록 도와주는 라이브러리입니다.
-
-<B>DataBinding을 사용하신 이유가 무엇인가요</B><br>
-DataBinding을 사용한 이유는 MVVM 패턴을 구현하기 위해서입니다. ViewModel의 LiveData를 xml에 연결하기 위해서 사용했습니다.
-
+<B>DataBinding에 대해서 설명</B><br>
+데이터 바인딩은 UI 요소와 데이터를 선언적 형식으로 결합할 수 있도록 도와주는 라이브러리입니다.<br>
+<br>
+<B>DataBinding을 사용하신 이유</B><br>
+DataBinding을 사용한 이유는 MVVM 패턴을 구현하기 위해서입니다. ViewModel의 LiveData를 xml에 연결하기 위해서 사용했습니다.<br>
+<br>
 <B>BindingAdapter가 무엇인지 설명</B><br>
-BindingAdapter는 View의 속성을 커스텀으로 정의해서 사용할 수 있도록 하는 역할을 합니다.
+BindingAdapter는 View의 속성을 커스텀으로 정의해서 사용할 수 있도록 하는 역할을 합니다.<br>
 <br>
 </div>
 </details>
@@ -326,20 +336,22 @@ BindingAdapter는 View의 속성을 커스텀으로 정의해서 사용할 수 �
 <summary>WebView관련</summary>
 <div markdown="1">
 <br>
-WebViewClient의 onPageStarted(),shouldOverrideUrlLoading(),onPageFinished()의 호출 순서
-shouldOverrideUrlLoading() -> onPageStarted() -> onPageFinished() 순으로 호출됩니다.
-1. shouldOverrideUrlLoading(): WebView에서 새로운 URL이 로드될 때 이를 컨트롤할 수 있는 함수이다.
-2. onPageStarted(): 페이지 로딩을 시작할 때 호출되는 콜백 함수이다.
-3. onPageFinished(): 페이지 로딩을 끝냈을 때 호출되는 콜백 함수이다.
-   shouldOverrideUrlLoading()는 언제 쓸까요
-1) WebViewClient를 제공한 경우
-- shouldOverrideUrlLoading()가 true를 리턴: 현재 WebView가 URL로드를 중단한다.
-- shouldOverrideUrlLoading()가 false를 리턴: WebView는 정상적으로 URL로드를 진행한다.
-2) WebViewClient를 제공하지 않은 경우
-- WebView는 Activity Manager에게 URL에 대한 적절한 처리기를 선택하도록 요청한다.
-### JNI(Java Native Interface)에 대해서 설명
+<B>WebViewClient의 onPageStarted(),shouldOverrideUrlLoading(),onPageFinished()의 호출 순서</B><br>
+shouldOverrideUrlLoading() -> onPageStarted() -> onPageFinished() 순으로 호출됩니다.<br>
+- shouldOverrideUrlLoading(): WebView에서 새로운 URL이 로드될 때 이를 컨트롤할 수 있는 함수입니다.<br>
+- onPageStarted(): 페이지 로딩을 시작할 때 호출되는 콜백 함수입니다.<br>
+- onPageFinished(): 페이지 로딩을 끝냈을 때 호출되는 콜백 함수입니다.<br>
+<br>
+<B>shouldOverrideUrlLoading()의 리턴값이 true/false의 차이점</B><br>
+1) WebViewClient를 제공한 경우<br>
+- shouldOverrideUrlLoading()가 true를 리턴: 현재 WebView가 URL로드를 중단한다.<br>
+- shouldOverrideUrlLoading()가 false를 리턴: WebView는 정상적으로 URL로드를 진행한다.<br>
+2) WebViewClient를 제공하지 않은 경우<br>
+- WebView는 Activity Manager에게 URL에 대한 적절한 처리기를 선택하도록 요청한다.<br>
+<br>
+<B>JNI(Java Native Interface)에 대해서 설명</B><br>
 JNI는 Java와 네이티브 언어 사이를 연결시켜 주는 인터페이스입니다.<br>
-
+<br>
 <B>JavaScript와 WebView와의 통신 방법에 대해서 설명</B><br>
 JavaScript에서 Android의 메서드를 호출하기 위해서 JavaScriptInterface 어노테이션을 사용합니다.<br>
 그리고 안드로이드에서 웹을 호출할때는 loadUrl() 메서드를 사용합니다.<br>
@@ -358,13 +370,10 @@ JavaScript에서 Android의 메서드를 호출하기 위해서 JavaScriptInterf
 <br>
 <B>Koin에 대해서 설명</B><br>
 Koin은 순수 코틀린으로 개발된 의존성 주입 라이브러리입니다.<br>
-Koin은 런타임에 의존성을 주입하며 어노테이션과 리플렉션을 사용하지 않고 delegation을 통해서 의존성을 주입합니다.<br>
+Koin은 lazy키워드를 통해서 런타임에 의존성을 주입합니다.<br>
 <br>
-<B>Koin의 동작 원리에 대해 설명</B><br>
-Koin은 위임(delegation)을 통해서 의존성을 주입하는 것으로 알고 있습니다. 내부 DSL을 통해 설정한 객체를 의존성 주입이 필요한 곳에서 by inject()를 통해서 lazy하게 주입하는 것으로 알고 있습니다.<br>
-<br>
-<B>Koin의 장단점에 대해 설명</B><br>
-Koin의 장점은 프로젝트에 빠르게 적용할 수 있다는 점이 가장 크고 별도의 어노테이션을 사용하지 않기 때문에 컴파일 시간이 단축된다는 장점이 있습니다.<br>
+<B>Koin의 장/단점에 대해 설명</B><br>
+Koin의 장점은 프로젝트에 빠르게 적용할 수 있다는 점이 가장 크고, 별도의 어노테이션을 사용하지 않기 때문에 컴파일 시간이 단축된다는 장점이 있습니다.<br>
 반면에 단점은 런타임에서 에러가 날 가능성이 존재한다는 것이 단점입니다.<br>
 <br>
 <B>Koin과 dagger의 차이점에 대해 설명</B><br>
@@ -372,10 +381,6 @@ Dagger는 어노테이션을 통해서 컴파일타임에 의존성을 주입합
 그렇기 때문에 컴파일 과정이 느려질 순 있지만 런타임에 에러가 날 가능성이 적다는 장점이 있습니다.<br>
 반면에 Koin은 런타임에 의존성을 주입합니다.<br>
 그렇기 때문에 컴파일 과정에서의 오버헤드는 없지만 런타임에서 에러가 날 가능성이 존재합니다.<br>
-<br>
-<B>ViewModel은 어떻게 주입되나요</B><br>
-Koin으로 ViewModel을 주입하게 될 경우 by ViewModel 이라는 특별한 키워드를 사용하며<br>
-Koin이 해당 ViewModel을 ViewModelFactory에 등록하고 현재 컴포넌트와 바인딩합니다.<br>
 <br>
 </div>
 </details>
@@ -432,45 +437,69 @@ LRU알고리즘이 사용됩니다. LRU알고리즘은 가장 오랫동안 참�
 <summary>RxJava</summary>
 <div markdown="1">
 <br>
-### RxJava에 대해 설명
+<B>RxJava에 대해 설명</B><br>
 RxJava는 리액티브 프로그래밍을 자바에서 할 수 있도록 도와주는 라이브러리입니다.<br>
-
+<br>
+<B>Reactive 프로그래밍이 무엇인지 설명</B><br>
+리액티브 프로그래밍은 데이터의 흐름을 미리 정의하고, 데이터의 값이 변경되었을 때 이를 관찰하는 옵저버들에게 통지하는 방식으로 작동됩니다.<br>
+<br>
 <B>옵저버 패턴(Observer Pattern)에 대해서 설명</B><br>
-옵저버 패턴은 객체의 상태 변화를 관찰하는 옵저버들을 객체에 등록하고,
-상태 변화가 발생할 때마다 메서드 등을 통해서 객체가 직접 옵저버들에게 통지하는 디자인 패턴입니다.
-
+옵저버 패턴은 객체의 상태 변화를 관찰하는 옵저버들을 객체에 등록하고,<br>
+상태 변화가 발생할 때마다 메서드 등을 통해서 객체가 직접 옵저버들에게 통지하는 디자인 패턴입니다.<br>
+<br>
 <B>RxJava는 어떤 식으로 동작하나요</B><br>
-먼저 데이터를 발행하는 Observable 객체를 정의합니다.
-Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정합니다.
-구독을 하게 되면 데이터가 발행되고 이를 관찰하고 있는 옵저버가 콜백을 받아 데이터를 처리하는 방식으로 동작하게 됩니다.
-
+먼저 데이터를 발행하는 Observable 객체를 정의합니다.<br>
+Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정합니다.<br>
+구독을 하게 되면 데이터가 발행되고 이를 관찰하고 있는 옵저버가 콜백을 받아 데이터를 처리하는 방식으로 동작하게 됩니다.<br>
+<br>
 <B>subsribeOn()과 observeOn()의 차이점에 대해서 설명</B><br>
-subscribeOn 메서드는 Observable이 연산되는 스레드를 지정하는 메서드입니다.
-observeOn은 옵저버가 Observable을 관찰할 스레드를 지정하는 메서드입니다.
-
-<B>RxJava에서 구독하다(subscribe)의 의미에 대해서 설명해 주세요.</B><br>
-데이터를 발행하는 Observable을 구독하면 데이터가 발행되었을 때의 콜백을 받아서 이를 처리할 수 있습니다.
-
-<B>Reactive프로그래밍이 무엇인지 설명</B><br>
-리액티브 프로그래밍은 객체 지향 프로그래밍처럼 프로그래밍 패러다임의 한 종류로써 데이터의 흐름을 미리 정의하고 데이터의 값이 변경되었을 때 이를 관찰하는 옵저버들에게 통지하는 방식으로 작동됩니다.
-
-<B>RxJava를 사용한 이유가 무엇인가요</B><br>
-RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드를 통해서 비동기 통신이 가능합니다.  하지만 RxJava를 사용하면 callback형식이 아니라 체이닝 형식으로 비동기 처리를 쉽게 구현할 수 있고 코드를 단순화할 수 있기 때문에 사용했습니다.
-
+subscribeOn 메서드는 Observable이 연산되는 스레드를 지정하는 메서드입니다.<br>
+observeOn은 옵저버가 Observable을 관찰할 스레드를 지정하는 메서드입니다.<br>
+<br>
+<B>RxJava에서 구독하다(subscribe)의 의미에 대해서 설명</B><br>
+데이터를 발행하는 Observable을 구독하면 데이터가 발행되었을 때의 콜백을 받아서 이를 처리할 수 있습니다.<br>
+<br>
+<B>RxJava를 사용한 이유</B><br>
+RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드를 통해서 비동기 통신이 가능합니다.<br>
+하지만 RxJava를 사용하면 callback형식이 아니라 체이닝 형식으로 비동기 처리를 쉽게 구현할 수 있고 코드를 단순화할 수 있기 때문에 사용했습니다.<br>
+<br>
 <B>Observable, Single, Completable, Maybe, Flowable에 대해 설명</B><br>
-이름	데이터 발행 가능 수	알림
-Observable	여러 개(무한)	3개 (onNext, onComplete, onError)
-Single	1개	2개 (onSuccess, onError)
-Maybe	0 ~ 1개	3개 (onSuccess, onError, onComplete)
-Completable	X	2개 (onComplete, onError)
-Observable은 옵저버 패턴을 구현해서 상태 변화가 있을 때마다 옵저버들에게 이를 알려주는 객체입니다.
-Single은 Observable의 특수한 형태로 데이터가 발행됨과 동시에 종료되는 객체입니다. (onSuccess, onError)
-Completable은 데이터의 발행 없이 onComplete와 onError만 있습니다. DB에 insert하거나 update하는 경우에 사용됩니다.
-Maybe는 Observable의 특수한 형태로 최대 1개의 데이터를 발행할 수 있으며 데이터 없이도 완료될 수 있습니다. (onSuccess, onError, onComplete)
-Flowable은 기본적으로 Observable과 같으나, 추가적으로 backpressure buffer를 가지고 있습니다.
+<table border="1">
+    <th>이름</th>
+    <th>데이터 발행 가능 수</th>
+    <th>알림</th>
+      <tr>
+        <td>Observable</td>
+        <td>여러 개(무한)</td>
+        <td>3개 (onNext, onComplete, onError)</td>
+      </tr>
+      <tr>
+        <td>Single</td>
+        <td>1개</td>
+        <td>2개 (onSuccess, onError)</td>
+      </tr>
+      <tr>
+        <td>Maybe</td>
+        <td>0 ~ 1개</td>
+        <td>3개 (onSuccess, onError, onComplete)</td>
+      </tr>
+      <tr>
+        <td>Completable</td>
+        <td>X</td>
+        <td>2개 (onComplete, onError)</td>
+      </tr>
+</table>
+<br>
+- Observable은 옵저버 패턴을 구현해서 상태 변화가 있을 때마다 옵저버들에게 이를 알려주는 객체입니다.<br>
+- Single은 Observable의 특수한 형태로 데이터가 발행됨과 동시에 종료되는 객체입니다.<br>
+- Maybe는 Observable의 특수한 형태로 최대 1개의 데이터를 발행할 수 있으며 데이터 없이도 완료될 수 있습니다.<br>
+- Completable은 DB에 insert하거나 update하는 경우에 사용됩니다.<br>
+<br>
+<B>Observable vs Flowable에 대해 설명</B><br>
+Flowable은 기본적으로 Observable과 같으나, 추가적으로 backpressure buffer를 가지고 있습니다.<br>
 (기본적으로 128개의 버퍼가 있음)
 (Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)
-
+<br>
 <B>배압(BackPressure)에 대해 설명</B><br>
 배압은 소비자가 데이터를 소비하는 속도보다 생산자가 데이터를 생성하는 속도가 빠를때를 말합니다.
 Hot observable과 Cold observable의 차이점에 대해 설명 (RxAndroid)
