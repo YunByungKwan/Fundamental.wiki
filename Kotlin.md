@@ -191,12 +191,14 @@ map과 flatMap 모두 iterable한 대상을 순회하면서 그 원소를 조작
 <br>
 
 <details>
-<summary>== vs ===</summary>
+<summary>`==` vs `===`</summary>
 <div markdown="1">
 <br>
-코틀린의 equals()
-코틀린의 ==는 내부적으로 equals() 메서드를 호출해서 객체를 비교한다
-참조 비교는 ===를 사용한다.
+<B>`==` 연산자</B><br>
+코틀린의 ==는 내부적으로 equals() 메서드를 호출해서 객체의 동등성을 비교합니다.<br>
+<br>
+<B>`===` 연산자</B><br>
+코틀린의 ===연산자는 자바에서 객체의 참조를 비교할 때 사용하는 == 연산자와 같습니다.<br>
 <br>
 </div>
 </details>
