@@ -1,72 +1,84 @@
 # Java
 
 ### 동일성(identity)과 동등성(equality)
-- 동일성은 두 객체의 참조값이 같은지 비교하는 것을 말합니다.
-- 동등성은 두 객체가 가지고 있는 값이 같은지 비교하는 것을 말합니다.
+- 동일성(identity)은 두 객체의 참조값이 같은지 비교하는 것을 말합니다.
+- 동등성(equality)은 두 객체가 가지고 있는 값이 같은지 비교하는 것을 말합니다.
  
 ### equals()와 hashCode() 함수
-
-[ equals(), hashCode() 함수 원형 ]
 ```java
 public class Object {
+    // equals 함수
     public boolean equals(Object obj) {
         return (this == obj);
     }
 
+    // hashCode 함수
     public native int hashCode();
 }
 ```
-cf ) 자바의 항등 연산자 (“==”)
-원시 타입의 경우 값을 비교, 참조 타입의 경우 주소값을 비교한다.
+cf ) 자바의 항등 연산자(“==”)는 원시 타입(Primitive Type)의 경우 값을 비교하고, 참조 타입(Reference Type)의 경우 주소값을 비교한다.<br>
 
 ### equals() 함수
-equals() 함수는 두 객체의 내용이 같은지, 동등성(equality)을 비교하는 함수입니다.
+equals() 함수는 두 객체의 내용이 같은지, 동등성(equality)을 비교하는 함수입니다.<br>
+Object클래스의 equals는 == 연산자로 객체를 비교하고 있으며<br>
+객체의 동등성을 비교하고 싶을 경우에 equals()함수를 오버라이딩해서 재정의하면 됩니다.<br>
+이때 equals()함수를 재정의할 경우 hashCode()함수도 재정의가 필요합니다.<br>
 
 ### hashCode() 함수
-hashCode() 함수는 두 객체가 같은 객체인지, 동일성(identity)을 비교하는 함수입니다.
-HashMap, HashSet의 경우 객체의 의미상의 동등성 비교를 위해서 hashCode()를 호출합니다.
-hashCode() 관련 규약이 있음 (아래)
-1. equals() 로 비교시 두개의 오브젝트가 같다면, hashCode() 값도 같아야 한다.
-2. equals() 로 비교시 false 라면, hashCode() 값은 다를수도, 같을수도 있다. 그러나 성능을 위해서는 hashCode() 값이 다른것이 낫다. 그래야 해싱 알고리즘으로 Set 에 해당 오브젝트가 존재하는지 아닌지 빠르게 검색할 수 있다.
-3. hashCode() 값이 같다고 해서, eqauls() 가 true 를 리턴하는 것은 아니다. 해싱 알고리즘 자체의 문제로, 같은 해시값이 나올 수 있다.
+hashCode()함수는 객체의 주소값을 변환하여 생성한 정수값입니다.<br>
+hashCode()함수는 두 객체가 같은 객체인지, 동일성(identity)을 비교하는데 사용됩니다.<br>
+Hash와 관련된 Collection의 경우, 객체의 의미상의 동등성 비교를 위해서 hashCode()를 호출합니다.<br>
+
+### hashCode() 관련 규약
+1. equals()가 true일 경우, hashCode() 값도 같아야 한다.
+2. equals()가 false일 경우, hashCode() 값은 다를수도, 같을수도 있다. 그러나 성능을 위해서는 hashCode() 값이 다른것이 낫다. 그래야 해싱 알고리즘으로 Set 에 해당 오브젝트가 존재하는지 아닌지 빠르게 검색할 수 있다.
+3. hashCode()값이 같다고 해서 eqauls()가 true를 리턴하는 것은 아니다. 해싱 알고리즘 자체의 문제로, 같은 해시값이 나올 수 있다.
 
 ### String, StringBuilder, StringBuffer의 차이점에 대해 설명해 주세요.
-String vs StringBuilder/StringBuffer의 차이점은 String은 불변(immutable)이고, StringBuilder/StringBuffer는 가변(mutable)이라는 점이다. String은 불변이기 때문에 멀티스레드 환경에서 안전하다.(Thread-safe)
-StringBuilder vs StringBuffer의 차이점은 synchronizeed 키워드의 유무이다. StringBuffer 클래스의 거의 모든 함수에는 synchronized 키워드가 붙어 있다. 따라서 StringBuffer는 멀티스레드 환경에서 안전하지만(Thread-safe), StringBuilder는 그렇지 않다. 그 대신, 성능은 StringBuilder가 StringBuffer보다 더 좋다.
+String vs StringBuilder/StringBuffer의 차이점은 String은 불변(immutable)이고, StringBuilder/StringBuffer는 가변(mutable)이라는 점이다.<br>
+String은 불변이기 때문에 멀티스레드 환경에서 안전하다.(Thread-safe)<br>
+StringBuilder vs StringBuffer의 차이점은 synchronizeed 키워드의 유무이다.<br>
+StringBuffer 클래스의 거의 모든 함수에는 synchronized 키워드가 붙어 있다.<br>
+따라서 StringBuffer는 멀티스레드 환경에서 안전하지만(Thread-safe), StringBuilder는 그렇지 않다.<br>
+그 대신, 성능은 StringBuilder가 StringBuffer보다 더 좋다.<br>
 
 ### 자바의 synchronized 키워드에 대한 설명
-자바의 synchronized 키워드는 여러 개의 스레드가 1개의 자원에 접근하려고 할 때, 1개의 스레드 이외에 다른 스레드는 접근할 수 없도록 막는 역할을 합니다.
+자바의 synchronized 키워드는 여러 개의 스레드가 1개의 자원에 접근하려고 할 때, 1개의 스레드 이외에 다른 스레드는 접근할 수 없도록 막는 역할을 합니다.<br>
 
 ### 자바의 final 키워드에 대한 설명
-자바의 final 키워드는 불변 상태임을 보장하는 키워드입니다.
+자바의 final 키워드는 불변 상태임을 보장하는 키워드입니다.<br>
 1) final 키워드를 변수에 사용할 경우, 초기화 이후 변경이 불가능합니다.
 2) final 키워드를 함수의 인자로 사용할 경우, 선언된 인자는 함수 내에서 변경이 불가능합니다.
 3) final 키워드를 메서드에 사용할 경우, 해당 메서드는 override가 불가능하게 됩니다.
 4) final 키워드를 클래스에 사용할 경우, 해당 클래스는 다른 클래스가 상속할 수 없는 클래스가 됩니다.
 
 ### 자바의 volatile 키워드에 대한 설명
-자바의 volatile 키워드는 멀티스레드 환경에서 동기화를 해주는 키워드입니다.
-변수 앞에 volatile을 붙이면 변수의 값을 CPU 캐시가 아닌 메인 메모리에서 읽어옵니다.
-volatile 키워드를 사용하는 이유는 코어가 변수값을 읽어올 때 캐시가 아닌 메모리에서 읽어오기 때문에 캐시와 메모리간의 값의 불일치를 해결할 수 있습니다.
+자바의 volatile 키워드는 멀티스레드 환경에서 동기화를 해주는 키워드입니다.<br>
+변수 앞에 volatile을 붙이면 변수의 값을 CPU 캐시가 아닌 메인 메모리에서 읽어옵니다.<br>
+volatile 키워드를 사용하는 이유는 코어가 변수값을 읽어올 때 캐시가 아닌 메모리에서 읽어오기 때문에 캐시와 메모리간의 값의 불일치를 해결할 수 있습니다.<br>
 
 ### 자바의 == 연산자에 대해서 설명해 보세요.
-자바의 == 연산자는 원시 타입의 경우 값을 비교하고, 참조 타입의 경우에는 두 객체의 주소값을 비교하는 연산자입니다.
+자바의 == 연산자는 원시 타입의 경우 값을 비교하고, 참조 타입의 경우에는 두 객체의 주소값을 비교하는 연산자입니다.<br>
 
 ### 자바에서 쓰레드를 생성하는 방법에 대해 설명해 주세요.
-2가지가 있습니다. 첫번째는 Thread 클래스를 상속하는 방법이고 두번째는 Runnable 인터페이스를 구현하는 방법입니다.
-// 밑에는 참고
-Runnable 인터페이스는 run() 추상 메서드를 하나만 갖는 함수형 인터페이스입니다.
+2가지가 있습니다. 첫번째는 Thread 클래스를 상속하는 방법이고 두번째는 Runnable 인터페이스를 구현하는 방법입니다.<br>
+// 밑에는 참고<br>
+Runnable 인터페이스는 run() 추상 메서드를 하나만 갖는 함수형 인터페이스입니다.<br>
 1. Thread 클래스 상속
+```java
 public class MyThread extends Thread {
     @Override
     public void run() {
         // ...
     }
 }
+
 // 메인
 MyThread thread1 = new MyThread();
 thread1.start();
+```
 2. Runnable 인터페이스 구현
+```java
 public class MyRunnable implements Runnable {
     @Override
     public void run() {
@@ -77,6 +89,7 @@ public class MyRunnable implements Runnable {
 MyRunnable runnable = new MyRunnable();
 Thread thread= new Thread(runnable);
 thread.start();
+```
 
 ### 자바의 컴파일 과정에 대해 설명해 주세요.
 1. 먼저 개발자가 자바 소스코드를 작성합니다.
@@ -87,12 +100,10 @@ thread.start();
 - 인터프리터: 바이트 코드 명령어를 하나씩 읽어서 해석하고 실행. 속도가 느리다는 단점
 - JIT 컴파일러: 인터프리터의 단점을 보완하기 위해 도입된 방식. 바이트 코드 전체를 컴파일해서 바이너리 코드로 변경하고 이 바이너리 코드를 직접 실행하는 방식. 속도 빠름.
 
-### String, StringBuilder, StringBuffer의 차이점에 대해 설명해 주세요.
-String은 불변입니다. 예를 들면 val str = “abc”라고 하고 str = “def”라고 했을 때 기존에 생성된 str에 def로 값이 변경되는 것이 아니라 def라는 새로운 String이 생깁니다.(불변이기 때문)
-StringBuilder와 StringBuffer는 가변입니다. 차이점은 StringBuffer는 동기화 키워드를 지원하여 멀티스레드 환경에서 안정적(Thread-safe)한 반면에 StringBuilder는 그렇지 않습니다. 하지만 속도면에서는 StringBuilder가 더 빠릅니다.
-
-### new String()과 “”의 차이에 대해 설명해 주세요.
-""(String literal)의 경우 힙 메모리영역 중 String Constant Pool에 생성되며, 같은 문자열을 생성할 경우 같은 곳을 참조하게 됩니다. 반면에, new로 생성하면 같은 문자열이 힙에 있더라도 Stack에 새롭게 생성됩니다.
+### new String()과 “”의 차이에 대해 설명
+""(String literal)의 경우 힙 메모리영역 중 String Constant Pool에 생성되며,<br>
+같은 문자열을 생성할 경우 같은 곳을 참조하게 됩니다.<br>
+반면에, new로 생성하면 같은 문자열이 힙에 있더라도 Stack에 새롭게 생성됩니다.<br>
  
 ### 자바 원시타입과 래퍼클래스에 대해 설명해 주세요.
 자바의 원시타입은 데이터를 저장하는 기본 단위로 8개가 있습니다.
