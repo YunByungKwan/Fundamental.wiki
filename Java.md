@@ -1,5 +1,9 @@
 # Java
 
+### 동일성(identity)과 동등성(equality)
+- 동일성은 두 객체의 참조값이 같은지 비교하는 것을 말합니다.
+- 동등성은 두 객체가 가지고 있는 값이 같은지 비교하는 것을 말합니다.
+ 
 ### equals()와 hashCode() 함수
 
 [ equals(), hashCode() 함수 원형 ]
