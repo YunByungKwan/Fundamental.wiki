@@ -46,6 +46,14 @@
 <B>코틀린 컴파일 과정</B><br>
 <img src="https://workingdev.net/images/kotlin-compilation-process.png" alt="My Image"><br>
 코틀린 파일(.kt) -> 바이트 코드(.class) (코틀린 컴파일러에 의해)<br>
+<br>
+<B>코틀린 class를 자바 class로 변환할때 앞에 어떤 키워드가 붙나</B><br>
+final키워드가 붙습니다.<br>
+<br>
+<B>코틀린에서 상속하기 위해서 사용하는 키워드는 무엇인지</B><br>
+open 키워드를 사용합니다.<br>
+오버라이드하고 싶은 메서드나 프로퍼티도 open을 붙여야 합니다.<br>
+<br>
 </div>
 </details>
 
@@ -202,17 +210,3 @@ map과 flatMap 모두 iterable한 대상을 순회하면서 그 원소를 조작
 <br>
 </div>
 </details>
-
-코틀린의 클래스와 메서드는 기본적으로 final이다.
-클래스에 상속을 허용하려면 open을 붙여야 한다.
-오버라이드하고 싶은 메서드나 프로퍼티도 open을 붙여야 한다.
-abstract로 선언한 추상클래스는 인스턴스화할 수 없다.
-
-코틀린의 가시성 변경자>
-변경자	클래스 멤버	최상위 선언
-public	모든 곳에서 볼 수 있다.	모든 곳에서 볼 수 있다.
-internal	같은 모듈 안에서만 볼 수 있다.	같은 모듈 안에서만 볼 수 있다.
-protected	하위 클래스 안에서만 볼 수 있다.	(최상위 선언에 적용할 수 없음)
-private	같은 클래스 안에서만 볼 수 있다.	같은 파일 안에서만 볼 수 있다.
-
-sealed
