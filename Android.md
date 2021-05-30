@@ -248,8 +248,6 @@ AOT는 설치 공간을 더 많이 차지하고, 애플리케이션 설치 시�
 onCleared() 함수는 Activity의 onStop() ~ onDestroy() 사이, Fragment의 onDestroyView() ~ onDestroy() 사이에 호출됩니다.<br>
 <br>
 <B>MVVM 패턴에 대해 설명</B><br>
-MVVM패턴은 MVP패턴에서 파생된 패턴입니다. MVVM 패턴은 비즈니스 및 프레젠테이션 로직을 UI와 완전히 분리하는데 도움이 되며<br>
-이를 통해 테스트를 쉽게 할 수 있고 유지 보수에 용이합니다.<br>
 MVVM패턴은 View와 ViewModel 그리고 Model로 이루어져 있습니다.<br>
 View는 화면에 보이는 레이아웃 구조를 담당하며 UI와 관련된 로직을 수행합니다.<br>
 ViewModel은 View와 연결된 데이터와 명령을 구현하고 변경 알림 이벤트를 통해서 상태 변경을 View에게 알립니다.<br>
