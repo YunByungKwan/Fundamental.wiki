@@ -155,31 +155,38 @@ static 변수는 static영역에 저장되며 모든 객체가 메모리를 공�
 ### static키워드가 붙으면 메모리의 어디에 위치하게 되나요
 Method Area에 위치하게 됩니다.
 
-### 클래스 변수, 인스턴스 변수, 클래스 메서드, 인스턴스 메서드에 대해 설명해 주세요.
+### 클래스 변수, 인스턴스 변수, 클래스 메서드, 인스턴스 메서드에 대해 설명
 - 인스턴스 변수는 클래스 영역에 선언된 변수로 인스턴스가 생성될 때 메모리에 할당됩니다. 각 인스턴스마다 고유의 값을 가져야 할 경우 인스턴스 변수를 사용합니다.
 - 클래스 변수는 인스턴스 변수에 static키워드가 붙은 경우입니다. 클래스 변수의 경우 모든 인스턴스가 공통된 값을 공유하게 됩니다. 클래스 변수는 클래스가 메모리에 올라갈때 같이 할당됩니다. (메모리에 딱 한번 올라감)
 - 지역 변수는 메서드가 실행될 때 메모리를 할당받으며, 메서드가 끝나면 소멸됩니다.
 - 인스턴스 메서드는 인스턴스가 생성해야만 호출 가능합니다.
 - 클래스 메서드(static)은 인스턴스 생성 없이 호출 가능합니다. 또한, 클래스 메서드는 인스턴스 변수에 접근할 수 없습니다.
+```java
 public class Test {
-int var1; // 인스턴스 변수
-static int var2; // 클래스 변수
-public void func1() {
-int var3; // 지역 변수
+    int var1; // 인스턴스 변수
+    static int var2; // 클래스 변수
+    
+    public void func1() {
+        int var3; // 지역 변수
+    }
 }
-}
+```
 
-### Error와 Exception의 차이점에 대해 설명해 주세요.
-Error는 시스템 레벨에서 발생하는 메모리 부족이나 스택오버플로우와 같이 발생하면 복구할 수 없는 심각한 오류를 말하고, Exception은 발생하더라도 수습할 수 있는 비교적 덜 심각한 오류입니다. Error의 상황을 미리 미연에 방지하기 위해서 Exception 상황을 만들 수 있으며, 자바에서는 try-catch문으로 Exception handling을 할 수 있습니다.
+### Error와 Exception의 차이점에 대해 설명
+Error는 시스템 레벨에서 발생하는 메모리 부족이나 스택오버플로우와 같이 발생하면 복구할 수 없는 심각한 오류를 말하고, Exception은 발생하더라도 수습할 수 있는 비교적 덜 심각한 오류입니다.<br>
+Error의 상황을 미리 미연에 방지하기 위해서 Exception 상황을 만들 수 있으며, 자바에서는 try-catch문으로 Exception handling을 할 수 있습니다.<br>
 
-### Unchecked Exception, Checked Exception 차이에 대해 설명해 주세요.
-Checked Exception은 예외처리가 필수이며 처리하지 않으면 컴파일되지 않습니다. 예시로는 IOException, SQLException 등이 있습니다.
-Unchecked Exception은 컴파일 때 체크되지 않고, 런타임에 발생하는 Exception을 말합니다. 예시로는 NullPointerException 등이 있습니다.
+### Unchecked Exception, Checked Exception 차이에 대해 설명
+Checked Exception은 예외처리가 필수이며 처리하지 않으면 컴파일되지 않습니다.<br>
+예시로는 IOException, SQLException 등이 있습니다.<br>
+Unchecked Exception은 컴파일 때 체크되지 않고, 런타임에 발생하는 Exception을 말합니다.<br>
+예시로는 NullPointerException 등이 있습니다.<br>
 
 ### Exception handling의 방법은 어떤 것들이 있나요
-Try-catch문을 통해서 직접 예외 처리를 하는 방식과 throws exception을 이용해서 발생하는 예외의 책임을 메서드를 호출하는 쪽으로 넘기는 방식이 있습니다.
+Try-catch문을 통해서 직접 예외 처리를 하는 방식과<br>
+throws exception을 이용해서 발생하는 예외의 책임을 메서드를 호출하는 쪽으로 넘기는 방식이 있습니다.<br>
 
-### 인터페이스(interface)와 추상클래스(abstract class)의 차이점에 대해서 설명해 주세요.
+### 인터페이스(interface)와 추상클래스(abstract class)의 차이점에 대해서 설명
 인터페이스>
 - 모든 메서드가 추상메서드(자바8이상부터 default 키워드를 통해 일반 메서드 구현 가능)
 - default static으로 선언되지 않는 모든 메서드는 기본적으로 abstract임
