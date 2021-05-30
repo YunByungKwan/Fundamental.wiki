@@ -457,7 +457,8 @@ Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정�
 <br>
 <B>subsribeOn()과 observeOn()의 차이점에 대해서 설명</B><br>
 subscribeOn() 함수는 구독자가 Observable에 subscribe() 함수를 호출하여 구독할때 실행되는 스레드를 지정하는 함수입니다.<br>
-observeOn() 함수는 처리된 결과를 구독자에게 전달하는 스레드를 지정하는 함수입니다. observeOn()함수를 호출하면 이후 동작하는 스레드가 바뀌게 됩니다.<br>
+observeOn() 함수는 처리된 결과를 구독자에게 전달하는 스레드를 지정하는 함수입니다.<br>
+observeOn()함수를 호출하면 이후 동작하는 스레드가 바뀌게 됩니다.<br>
 <br>
 <B>Computation 스케줄러와 IO 스케줄러의 차이점에 대해 설명</B><br>
 Computation 스케줄러는 CPU 갯수만큼 스레드를 생성하고, IO 스케줄러는 매번 스레드를 새로 생성합니다.<br>
