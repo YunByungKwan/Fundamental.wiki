@@ -104,6 +104,10 @@ Intent는 어플리케이션의 컴포넌트 간에 작업 수행을 위한 정�
 암시적 Intent는 호출될 대상의 속성들을 지정했지만, 호출될 대상이 달라질 수 있는 Intent를 말합니다.<br>
 암시적 Intent의 한가지 예로 Intent.ACTION_VIEW가 있습니다.<br>
 <br>
+<B>Intent Filter에 대해 설명</B><br>
+Intent Filter는 수신하고자 하는 암시적 인텐트를 정의하는 것을 말합니다.<br>
+Intent Filter는 action, data, category속성을 수신한 암시적 인텐트와 비교하여 필터링 여부를 검사합니다.<br>
+<br>
 <B>Application 클래스에 대해 설명</B><br>
 Application클래스는 앱 프로세스에서 가장 먼저 시작되는 클래스입니다.<br>
 앱 프로세스가 떠 있지 않은 상태에서 다른 컴포넌트가 요청을 받으면 앱 프로세스가 생성되고<br>
