@@ -469,7 +469,7 @@ Observable이 연산될 스레드와 옵저버가 관찰할 스레드를 지정�
 구독을 하게 되면 데이터가 발행되고 이를 관찰하고 있는 옵저버가 콜백을 받아 데이터를 처리하는 방식으로 동작하게 됩니다.<br>
 <br>
 <B>subsribeOn()과 observeOn()의 차이점에 대해서 설명</B><br>
-subscribeOn() 함수는 구독자가 Observable에 subscribe() 함수를 호출하여 구독할때 실행되는 스레드를 지정하는 함수입니다.<br>
+subscribeOn() 함수는 Observable에서 구독자가 subscribe()함수를 호출했을 때 데이터 흐름을 발행하는 스레드를 지정하는 함수입니다.<br>
 observeOn() 함수는 처리된 결과를 구독자에게 전달하는 스레드를 지정하는 함수입니다.<br>
 observeOn()함수를 호출하면 이후 동작하는 스레드가 바뀌게 됩니다.<br>
 <br>
