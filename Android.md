@@ -521,10 +521,10 @@ RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드�
 - Maybe는 Observable의 특수한 형태로 최대 1개의 데이터를 발행할 수 있으며 데이터 없이도 완료될 수 있습니다.<br>
 - Completable은 DB에 insert하거나 update하는 경우에 사용됩니다.<br>
 <br>
-<B>Observable vs Flowable에 대해 설명</B><br>
-Flowable은 기본적으로 Observable과 같으나, 추가적으로 backpressure buffer를 가지고 있습니다.<br>
-(기본적으로 128개의 버퍼가 있음)
-(Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)
+<B>Flowable에 대해 설명</B><br>
+Flowable은 RxJava2에서 새로 도입된 클래스로 배압 이슈를 위해 별도 분리한 클래스입니다.<br>
+Flowable에는 기본적으로 128개의 버퍼가 있으며 배압 이슈가 발생했을 때 데이터를 버퍼에 저장합니다.<br>
+(Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)<br>
 <br>
 <B>배압(BackPressure)에 대해 설명</B><br>
 배압은 소비자가 데이터를 소비하는 속도보다 생산자가 데이터를 생성하는 속도가 빠를때를 말합니다.<br>
