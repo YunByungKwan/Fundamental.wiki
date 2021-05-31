@@ -493,7 +493,7 @@ RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드�
 <table border="1">
     <th>이름</th>
     <th>데이터 발행 가능 수</th>
-    <th>알림</th>
+    <th>이벤트</th>
       <tr>
         <td>Observable</td>
         <td>여러 개(무한)</td>
