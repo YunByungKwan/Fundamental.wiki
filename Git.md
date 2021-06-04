@@ -9,7 +9,7 @@
 <br>
 
 - commit: 하나의 버전을 만드는 것이라고 생각. 한번의 commit에는 여러개의 파일 또는 한개의 파일을 commit할 수 있다.
-- Discard: Working copy에 있는 변경 사항이 있는 파일들을 변경 사항들을 되돌리고 싶을 경우 Discard를 사용한다.(롤백되는 기능)
+- Discard: Working directory에서 변경사항이 있는 파일들(unstaged files)을 변경 상태 이전으로 돌리고 싶을때 사용한다.
 - Reset
   - Mixed: commit 내역이 5개 있다(1,2,3,4,5) 3번째 commit에서 Reset Mixed를 하게 되면 4, 5번째 commit이 사라지고 변경사항이 다 날라가는 것이 아니라 working copy로 간다.(즉, 4,5번째 commit의 변경 사항들이 있는채로 add 이전 상태로 가는 것임)
   - Hard: 예를 들어서 commit한 내역이 5개 정도된다. 그중에 3번째 커밋 이후에 한 4,5번째 커밋을 날려버리고 싶을 때 사용하는 기능(조심해서 사용해야 할 기능)
