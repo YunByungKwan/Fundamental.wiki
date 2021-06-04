@@ -1,9 +1,12 @@
 # Git
 
-### Repository 생성하기
-<img src="https://user-images.githubusercontent.com/51109517/120792819-0de4b200-c571-11eb-9f41-c298b7febdc0.png" width=400 height=400/>
-<br>
+### 개요
+<img src="https://user-images.githubusercontent.com/51109517/120794087-b9423680-c572-11eb-9444-aa4f16a04cc5.png" width=700 height=400/>
+<img src="https://user-images.githubusercontent.com/51109517/120793890-6ff1e700-c572-11eb-9a42-b9d840779d75.png" width=700 height=400/>
 
+### Repository 생성하기
+<img src="https://user-images.githubusercontent.com/51109517/120793032-57350180-c571-11eb-97ed-611afe1187f4.png" width=400 height=400/>
+<br>
 
 - commit: 하나의 버전을 만드는 것이라고 생각. 한번의 commit에는 여러개의 파일 또는 한개의 파일을 commit할 수 있다.
 - Discard: Working copy에 있는 변경 사항이 있는 파일들을 변경 사항들을 되돌리고 싶을 경우 Discard를 사용한다.(롤백되는 기능)
