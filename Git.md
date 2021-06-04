@@ -8,6 +8,8 @@
 <img src="https://user-images.githubusercontent.com/51109517/120793032-57350180-c571-11eb-97ed-611afe1187f4.png" width=400 height=400/>
 <br>
 
+<img src="https://user-images.githubusercontent.com/51109517/120799061-340e5000-c579-11eb-828b-5c48ed358f28.png" width=700 height=400/>
+
 - commit: 하나의 버전을 만드는 것이라고 생각. 한번의 commit에는 여러개의 파일 또는 한개의 파일을 commit할 수 있다.
 - Discard: Working directory에서 변경사항이 있는 파일들(unstaged files)을 변경 상태 이전으로 돌리고 싶을때 사용한다.
 - Reset
