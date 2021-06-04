@@ -1,0 +1,18 @@
+# Git
+
+- commit: 하나의 버전을 만드는 것이라고 생각. 한번의 commit에는 여러개의 파일 또는 한개의 파일을 commit할 수 있다.
+- Discard: Working copy에 있는 변경 사항이 있는 파일들을 변경 사항들을 되돌리고 싶을 경우 Discard를 사용한다.(롤백되는 기능)
+- Reset
+  - Mixed: commit 내역이 5개 있다(1,2,3,4,5) 3번째 commit에서 Reset Mixed를 하게 되면 4, 5번째 commit이 사라지고 변경사항이 다 날라가는 것이 아니라 working copy로 간다.(즉, 4,5번째 commit의 변경 사항들이 있는채로 add 이전 상태로 가는 것임)
+  - Hard: 예를 들어서 commit한 내역이 5개 정도된다. 그중에 3번째 커밋 이후에 한 4,5번째 커밋을 날려버리고 싶을 때 사용하는 기능(조심해서 사용해야 할 기능)
+- Revert: 소스트리에서는 Reverse commit이다. 이 기능은 바로 코드들을 바로 전 커밋 단계상태로 만들면서 새로운 커밋을 하나 생성한다(새로운 커밋에는 Revert라고 뜸)
+  - 바로 전단계 commit이 아닌 전전단계 등으로 넘어가려고 하면 conflict가 뜰 것이다.(전전 단계로 가려면 Revert 2번 하면 될듯)
+
+- unstaged files(이 영역을 Working copy라고 부름) vs staged files(이 영역을 index 또는 staging area라고 부름)
+  - unstaged files: 변경사항이 생긴 파일들의 목록이 뜨는 곳이다.
+  - staged files: unstaged files 중에 선택해서 staged하면 이 곳으로 넘어온다.
+    - Unstaged files을 선택하는 행위를 add라고 한다.(add하면 Staged files로 넘어간다.)
+    - staging area에 올라와 있는 파일들을 commit하면 repository에 하나의 버전으로 올라간다.
+
+- branch:
+
