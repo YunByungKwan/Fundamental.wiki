@@ -14,5 +14,8 @@
     - Unstaged files을 선택하는 행위를 add라고 한다.(add하면 Staged files로 넘어간다.)
     - staging area에 올라와 있는 파일들을 commit하면 repository에 하나의 버전으로 올라간다.
 
-- branch:
+- branch: branch를 하나 만들고(실험이란 브랜치) 마스터로 선택한 다음 commit을 총 3개했다. 마스터는 3개의 커밋을 실험 브랜치보다 앞서 있을 것이다. 이상태에서 실험 브랜치를 선택하면 실험 브랜치일때의 상황으로 코드들이 바뀐다.
 
+- merge: 실험 브랜치, 마스터 브랜치가 있다. 실험 브랜치 내용을 마스터 브랜치로 merge하고 싶을 경우, 마스터 브랜치를 선택(checkout)하고 실험 브랜치 오른쪽 눌러서 merge를 누른다.
+
+- merge conflict 해결:
