@@ -379,6 +379,16 @@ JavaScript에서 Android의 메서드를 호출하기 위해서 JavaScriptInterf
 <B>의존성 주입(Dependency Injection)에 대해 설명</B><br>
 의존성 주입(Dependency Injection)은 다른 클래스의 인스턴스를 생성자나 필드를 통해서 주입받는 것을 말합니다.<br>
 <br>
+<B>Dagger에 대해서 설명</B><br>
+Dagger는 컴파일 타임에 의존성을 주입하는 의존성 주입 프레임워크입니다.<br>
+- @Module: 클래스에만 붙인다. 의존성 주입에 필요한 객체들을 Provide메소드를 통해 관리한다.<br>
+- @Provide: @Module클래스 안에 선언된 메소드에만 붙인다. 컴포넌트에게 객체를 제공하는 역할을 한다.<br>
+- @Inject: 필드, 생성자, 메소드에 붙여서 컴포넌트로부터 객체를 주입받을 수 있게 한다.(인터페이스, 써드파티 라이브러리 클래스에는 사용할 수 없다.)<br>
+- @Component: interface 또는 abstract 클래스에 붙일 수 있다. 컴파일 타임에 어노테이션 프로세서에 의해 생성된 클래스는 접두어 Dagger와 @Component가 붙은 클래스이름이 합쳐진 형식의 이름을 갖는다. @Component 어노테이션이 달린 interfacce 또는 abstract 클래스에는 적어도 하나의 추상 컴포넌트 메소드가 있어야 한다. 컴포넌트 메소드에는 Provision 메서드와 Member-Injection 메서드가 있다.<br>
+  - Provision Method: 매개변수가 없고, 모듈이 제공하는 객체의 타입을 반환형으로 갖는다. 생성된 컴포넌트 클래스에서 이 메소드를 이용하여 객체를 얻을 수 있습니다.<br>
+  - Member-Injection Method: 의존성을 주입시킬 객체를 메소드의 파라미터로 넘기는 방법입니다. 멤버인젝션 메소드를 호출 하게 되면 타겟 클래스 내의 @Inject 필드에 객체를 주입받게 됩니다.<br>
+- @Component.Builder: 컴포넌트를 생성하기 위한 Builder용 애노테이션입니다. Component 내의 abstract 클래스 또는 interface에 이 애노테이션을 붙입니다. 다음과 같이 Builder를 정의 할 수 있습니다.<br>
+<br>
 <B>Koin에 대해서 설명</B><br>
 Koin은 순수 코틀린으로 개발된 의존성 주입 라이브러리입니다.<br>
 Koin은 lazy키워드를 통해서 런타임에 의존성을 주입합니다.<br>
