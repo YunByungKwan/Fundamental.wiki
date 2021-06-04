@@ -1,7 +1,8 @@
 # Git
 
-Repository 생성하기
-![image](https://user-images.githubusercontent.com/51109517/120792819-0de4b200-c571-11eb-9f41-c298b7febdc0.png)
+### Repository 생성하기
+<img src="https://user-images.githubusercontent.com/51109517/120792819-0de4b200-c571-11eb-9f41-c298b7febdc0.png" width=400 height=400/>
+<br>
 
 
 - commit: 하나의 버전을 만드는 것이라고 생각. 한번의 commit에는 여러개의 파일 또는 한개의 파일을 commit할 수 있다.
