@@ -1,7 +1,5 @@
-<details>
-<summary>RxJava</summary>
-<div markdown="1">
-<br>
+# RxJava
+
 <B>데이터 흐름을 정의한다?</B><br>
 Observable.just(1,2,3,4,5,6)에서 1 - 6까지의 데이터 흐름을 정하는 것을 말한다.<br>
 메서드 체이닝이 데이터 흐름이 아닌듯<br>
@@ -99,7 +97,18 @@ map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새�
 <B>구독자(Subscriber), 옵저버(Observer), 소비자(Consumer)</B><br>
 다 데이터 수신자라고 생각하면 될듯(RxJava 문서에도 명확하게 구분하고 있진 않다고 함)<br>
 <br>
-</div>
-</details>
+<B>Flowable의 버퍼 전략에 대해 설명</B><br>
+public final Flowable<T> onBackpressureBuffer()<br>
+public final Flowable<T> onBackpressureBuffer(boolean delayError)<br>
+public final Flowable<T> onBackpressureBuffer(int capacity, Action onOverflow)<br>
+public final Flowable<T> onBackpressureBuffer(long capacity, Action onOverflow, BackpressureOverflowStrategy overflowStrategy)<br>
+<br>
+첫번째 오버로딩은 기본 값(128개)의 버퍼 개수가 있다
+두번째 오버로딩은 delayError 여부를 지정할 수 있습니다. true면 예외가 발생했을 때 버퍼에 쌓인 데이터를 모두 처리할 때까지 예외를 던지지 않고, false면 예외가 발생했을 때 바로 다운스트림에 예외를 던집니다. delayError의 기본값은 false입니다.
+세번째 오버로딩은 capacity 인자로 버퍼의 개수를 지정하고 onOverflow 인자에 버퍼가 넘쳤을 때 실행할 동작을 지정합니다.
+마지막 오버로딩은 버퍼가 가득 찼을 때 추가로 실행하는 전략을 지정할 수 있습니다. RxJava에서 지정할 수 있는 전략은 다음과 같습니다. 
+- ERROR: MissingBackpressureException 예외를 던지고 데이터 흐름을 중단합니다.
+- DROP_LATEST: 버퍼에 쌓여 있는 최근 값을 제거합니다.
+- DROP_OLDEST: 버퍼에 쌓여 있는 가장 오래된 값을 제거합니다.
 
 <br>
