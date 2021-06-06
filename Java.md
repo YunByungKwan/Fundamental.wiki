@@ -14,20 +14,24 @@ GC의 종류로는 minor GC와 major GC가 있습니다.<br>
 
 #### Reference>
 - https://www.youtube.com/watch?v=Fe3TVCEJhzo&list=PL57pf2fxdxzGIVZIuVmXIAVJEBEk3bFvI&index=2
+<br>
 
-<br>
 #### cf> stop-the-world
-GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상을 말합니다.
+GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상을 말합니다.<br>
 <br>
+
 ### JVM의 Heap의 구조에 대해 설명
 Heap은 young generation과 old generation으로 나뉩니다.<br>
 Young Generation은 새로운 객체들이 할당되는 영역입니다. 그리고 Eden과 Survivor0, Survivor1 영역으로 다시 나뉩니다.<br>
+
 - Eden: 새로운 객체가 할당되는 영역. Eden이 꽉차면 Minor GC 발생
 - Survivor0/1: Eden에서 살아남은 객체들이 여기로 이동함. Survivor0과 1을 번갈아가면서 이동한다.
+
 Old Generation은 young generation에서 오랫동안 살아남은 객체들이 존재하는 영역을 말합니다.<br>
+<br>
 
 ### 동일성(identity)과 동등성(equality)
-- 동일성(identity)은 두 객체의 참조값이 같은지 비교하는 것을 말합니다.
+- 동일성(identity)은 두 객체의 주소값이 같은지 비교하는 것을 말합니다.
 - 동등성(equality)은 두 객체가 가지고 있는 값이 같은지 비교하는 것을 말합니다.
  
 ### equals()와 hashCode() 함수
@@ -46,8 +50,8 @@ cf ) 자바의 항등 연산자(“==”)는 원시 타입(Primitive Type)의 �
 
 ### equals() 함수
 equals() 함수는 두 객체의 내용이 같은지, 동등성(equality)을 비교하는 함수입니다.<br>
-오버라이딩하지 않은 경우 equals() 함수는 ==연산자로 두 객체의 참조값을 비교합니다.<br>
-그래서 두 객체의 참조값이 아닌 내용을 비교하고 싶은 경우 오버라이딩해서 재정의하여 사용합니다.<br>
+오버라이딩하지 않은 경우 equals() 함수는 ==연산자로 두 객체의 주소값을 비교합니다.<br>
+그래서 두 객체의 주소값이 아닌 <b>내용</b>을 비교하고 싶은 경우 오버라이딩해서 재정의하여 사용합니다.<br>
 이때 equals()함수를 재정의했다면 hashCode()함수도 재정의가 필요합니다.<br>
 
 ### hashCode() 함수
@@ -60,7 +64,7 @@ Hash와 관련된 Collection의 경우, 객체의 의미상의 동등성 비교�
 2. equals()가 false일 경우, hashCode() 값은 다를수도, 같을수도 있다. 그러나 성능을 위해서는 hashCode() 값이 다른것이 낫다. 그래야 해싱 알고리즘으로 Set 에 해당 오브젝트가 존재하는지 아닌지 빠르게 검색할 수 있다.
 3. hashCode()값이 같다고 해서 eqauls()가 true를 리턴하는 것은 아니다. 해싱 알고리즘 자체의 문제로, 같은 해시값이 나올 수 있다.
 
-### String, StringBuilder, StringBuffer의 차이점에 대해 설명해 주세요.
+### String, StringBuilder, StringBuffer의 차이점에 대해 설명
 String vs StringBuilder/StringBuffer의 차이점은 String은 불변(immutable)이고, StringBuilder/StringBuffer는 가변(mutable)이라는 점이다.<br>
 String은 불변이기 때문에 멀티스레드 환경에서 안전하다.(Thread-safe)<br>
 StringBuilder vs StringBuffer의 차이점은 synchronizeed 키워드의 유무이다.<br>
@@ -127,10 +131,11 @@ thread.start();
 - JIT 컴파일러: 인터프리터의 단점을 보완하기 위해 도입된 방식. 바이트 코드 전체를 컴파일해서 바이너리 코드로 변경하고 이 바이너리 코드를 직접 실행하는 방식. 속도 빠름.
 
 ### new String()과 “”의 차이에 대해 설명
-""(String literal)의 경우 힙 메모리영역 중 String Constant Pool에 생성되며,<br>
+new String()으로 생성할 경우 문자열은 heap 메모리 영역에 할당됩니다.<br>
+반면에 ""(String literal)의 경우 Heap 메모리 영역 중 String Constant Pool에 생성되며,<br>
 같은 문자열을 생성할 경우 같은 곳을 참조하게 됩니다.<br>
-반면에, new로 생성하면 같은 문자열이 힙에 있더라도 Stack에 새롭게 생성됩니다.<br>
- 
+<img src="https://user-images.githubusercontent.com/51109517/120919113-e87fb180-c6f2-11eb-8bb6-c389480563f6.png" width=400 height=200/>
+<br> 
 ### 자바 원시타입과 래퍼클래스에 대해 설명
 자바의 원시타입은 데이터를 저장하는 기본 단위로 8개가 있습니다.
 원시타입이 아닌 모든 타입의 변수는 객체의 주소값을 가진 참조 변수입니다.
