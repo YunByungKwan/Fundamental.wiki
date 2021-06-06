@@ -1,5 +1,31 @@
 # Java
 
+### GC(Garbage Collection)에 대해 설명
+GC는 JVM의 Heap 영역에서 사용하지 않는 객체를 삭제하는 프로세스를 말합니다.<br>
+GC는 Mark and Sweep 알고리즘으로 작동하고요.<br>
+- Mark는 GC Root로부터 모든 변수를 스캔하면서 각각 어떤 객체를 참조하고 있는지 찾아서 마킹하는 과정을 말합니다.<br>
+  이때 reachable과 unreachable로 객체가 나뉩니다. reachable은 객체가 유효한 참조를 하고 있는 걸 말하고, unreachable은 그렇지 않은 객체를 말합니다.<br>
+- Sweep은 이 Unreachable한 객체들을 Heap에서 제거하는 과정을 말합니다.<br>
+
+그리고 선택적으로 Compact 과정이 수행됩니다. Compact는 Sweep 이후 분산된 객체들을 Heap의 시작 주소로 모아서 메모리 단편화를 막아줍니다.<br>
+GC의 종류로는 minor GC와 major GC가 있습니다.<br>
+- minor GC는 Eden영역이 꽉 찼을때 발생하는 GC를 말합니다. Minor GC 후 살아남은 객체들은 Eden에서 Survivor영역으로 이동합니다.<br>
+- major GC는 Old generation영역이 꽉 찼을때 발생하는 GC를 말합니다. Survivor영역에서 age가 임계치에 도달한 객체들이 Old generation영역으로 넘어오고, 이 객체들이 제거되는 과정을 major GC라고 합니다.<br>
+
+#### Reference>
+- https://www.youtube.com/watch?v=Fe3TVCEJhzo&list=PL57pf2fxdxzGIVZIuVmXIAVJEBEk3bFvI&index=2
+
+<br>
+#### cf> stop-the-world
+GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상을 말합니다.
+<br>
+### JVM의 Heap의 구조에 대해 설명
+Heap은 young generation과 old generation으로 나뉩니다.<br>
+Young Generation은 새로운 객체들이 할당되는 영역입니다. 그리고 Eden과 Survivor0, Survivor1 영역으로 다시 나뉩니다.<br>
+- Eden: 새로운 객체가 할당되는 영역. Eden이 꽉차면 Minor GC 발생
+- Survivor0/1: Eden에서 살아남은 객체들이 여기로 이동함. Survivor0과 1을 번갈아가면서 이동한다.
+Old Generation은 young generation에서 오랫동안 살아남은 객체들이 존재하는 영역을 말합니다.<br>
+
 ### 동일성(identity)과 동등성(equality)
 - 동일성(identity)은 두 객체의 참조값이 같은지 비교하는 것을 말합니다.
 - 동등성(equality)은 두 객체가 가지고 있는 값이 같은지 비교하는 것을 말합니다.
