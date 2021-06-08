@@ -20,6 +20,15 @@ GC의 종류로는 minor GC와 major GC가 있습니다.<br>
 GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상을 말합니다.<br>
 <br>
 
+### JVM의 메모리 구조에 대해 설명
+
+![image](https://user-images.githubusercontent.com/51109517/121143633-383bb580-c878-11eb-937f-5a79a5ccba79.png)
+
+JVM의 메모리 영역은 Method Area, Heap Area, Stack Area, PC Register, Native method stack 으로 나뉩니다.<br>
+이들 중에서 Heap Area는 다시 young generation과 old generation으로 나뉩니다.<br>
+young generation에는 Eden, survivor1, survivor2 영역이 있고, old generation에는 old, permanent 영역이 있습니다.<br>
+<br>
+
 ### JVM의 Heap의 구조에 대해 설명
 Heap은 young generation과 old generation으로 나뉩니다.<br>
 Young Generation은 새로운 객체들이 할당되는 영역입니다. 그리고 Eden과 Survivor0, Survivor1 영역으로 다시 나뉩니다.<br>
