@@ -34,5 +34,16 @@
 <br>
 충돌 최소화까지 정리하기
 
+### fast-forward vs 3-way-merge
+fast-forward는 단순히 포인터를 최신 커밋으로 옮기는 것을 말합니다.<br>
+예를 들어서 commit 0,1,2가 순서대로 있고 commit 2에 master 브랜치가 있다고 칩니다.<br>
+이 상태에서 새로운 브랜치인 slave가 commit 3을 만들었다고 칩니다.<br>
+그리고 현재 브랜치인 slave에서 master 브랜치로 merge할 경우, master 브랜치가 commit 3로 단순히 옮기게 됩니다.<br>
+그 이유는 commit3가 commit2에서 파생됐기 때문입니다.<br>
+이런 상황을 fast-forward라고 합니다.<br>
+  
+<img src="https://user-images.githubusercontent.com/51109517/121125675-e2f4a980-c861-11eb-97bc-b7e760ce8d65.png" width=700 height=400/>
+<br>
+
 #### Reference>
 - https://learngitbranching.js.org/?locale=ko
