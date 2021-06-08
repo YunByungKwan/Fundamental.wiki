@@ -47,5 +47,28 @@ fast-forward는 단순히 포인터를 최신 커밋으로 옮기는 것을 말�
 
 ### 상대 참조
 
+### Merge
+<img src="https://user-images.githubusercontent.com/51109517/121136138-45ed3d00-c870-11eb-8183-442a8d6ad3d7.png" width=400 height=400/>
+
+이 상태에서 `git merge main`하면 아무 일도 안 일어난다.<br>
+<br>
+<img src="https://user-images.githubusercontent.com/51109517/121136432-9e243f00-c870-11eb-8fd7-dcb731190ec7.png" width=400 height=450/>
+
+이 상태에서 `git merge sub`하면 아래와 같이 된다.<br>
+
+<img src="https://user-images.githubusercontent.com/51109517/121136700-e5123480-c870-11eb-9730-8d5c6fa3d02e.png" width=400 height=450/>
+
+이게 fast-forward이다.
+<br>
+
+<img src="https://user-images.githubusercontent.com/51109517/121137027-3c180980-c871-11eb-9a5e-120a226f2390.png" width=600 height=300/>
+
+이 상태에서 `get merge sub1`하면 아래와 같이 된다.<br>
+
+<img src="https://user-images.githubusercontent.com/51109517/121137255-6f5a9880-c871-11eb-8840-38647738f4ff.png" width=600 height=400/>
+
+이게 3-way merge이다.<br>
+
+
 #### Reference>
 - https://learngitbranching.js.org/?locale=ko
