@@ -28,3 +28,13 @@ Android에서 Dagger를 사용하기 위한 3가지 방법이 있다.
   - Component에 AndroidSupportInjectionModule 추가
   - AppComponent에서 AndroidInjector<MyApplication> 상속
   - Member-Injection Method inject() 제거
+
+### Dagger에 대해 설명
+Dagger는 의존성주입 프레임워크입니다.<br>
+Dagger는 어노테이션을 통해서 컴파일 타임에 의존성을 주입합니다.<br>
+<br>
+
+### @Provides와 @Binds의 차이점에 대해 설명
+@provides는 ~~~입니다.<br>
+@Binds는 ~~~입니다.<br>
+<br>
