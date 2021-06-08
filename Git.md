@@ -45,5 +45,7 @@ fast-forward는 단순히 포인터를 최신 커밋으로 옮기는 것을 말�
 <img src="https://user-images.githubusercontent.com/51109517/121125675-e2f4a980-c861-11eb-97bc-b7e760ce8d65.png" width=700 height=400/>
 <br>
 
+### 상대 참조
+
 #### Reference>
 - https://learngitbranching.js.org/?locale=ko
