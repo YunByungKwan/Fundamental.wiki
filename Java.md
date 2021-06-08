@@ -1,36 +1,54 @@
 # Java
 
+### 암기할 용어
+- stop-the-world: GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상
+
+<br>
+
+### Java 컴파일 과정에 대해 설명
+<b>컴파일 과정</b><br>
+먼저 자바 코드(.java)를 빌드하게 되면 자바 컴파일러에 의해서 바이트 코드(.class)로 변환됩니다.<br>
+<br>
+<b>런타임 과정</b><br>
+이후 JVM의 클래스 로더가 변환된 바이트 코드를 JVM의 메모리 영역에 올려놓습니다. 이때 클래스 로더는 필요한 다른 클래스 파일들도 함께 가져옵니다.<br>
+이후 Byte Code Verifier가 바이트 코드를 검증하는 절차를 거칩니다.<br>
+이후 인터프리터가 한줄 한줄 읽어서 바이트 코드를 바이너리 코드로 변환합니다.<br>
+![image](https://user-images.githubusercontent.com/51109517/121148297-9ec2d280-c87c-11eb-9318-6b1da43f279e.png)
+
+
 ### GC(Garbage Collection)에 대해 설명
 GC는 JVM의 Heap 영역에서 사용하지 않는 객체를 삭제하는 프로세스를 말합니다.<br>
-GC는 Mark and Sweep 알고리즘으로 작동하고요.<br>
+GC는 Mark and Sweep 알고리즘을 기반으로 동작합니다.<br>
 - Mark는 GC Root로부터 모든 변수를 스캔하면서 각각 어떤 객체를 참조하고 있는지 찾아서 마킹하는 과정을 말합니다.<br>
-  이때 reachable과 unreachable로 객체가 나뉩니다. reachable은 객체가 유효한 참조를 하고 있는 걸 말하고, unreachable은 그렇지 않은 객체를 말합니다.<br>
+  이때 참조되고 있는 reachable한 객체와 참조되고 있지 않은 unreachable한 객체로 나뉩니다.<br>
 - Sweep은 이 Unreachable한 객체들을 Heap에서 제거하는 과정을 말합니다.<br>
 
 그리고 선택적으로 Compact 과정이 수행됩니다. Compact는 Sweep 이후 분산된 객체들을 Heap의 시작 주소로 모아서 메모리 단편화를 막아줍니다.<br>
-GC의 종류로는 minor GC와 major GC가 있습니다.<br>
+그리고 GC는 minor GC와 major GC가 있습니다.<br>
 - minor GC는 Eden영역이 꽉 찼을때 발생하는 GC를 말합니다. Minor GC 후 살아남은 객체들은 Eden에서 Survivor영역으로 이동합니다.<br>
+  survivor1과 2는 둘 중에 하나만 써야 하고, survivor1에 있던 객체들은 다음 GC때 survivor2로 이동하고 age가 하나 증가합니다.<br>
 - major GC는 Old generation영역이 꽉 찼을때 발생하는 GC를 말합니다. Survivor영역에서 age가 임계치에 도달한 객체들이 Old generation영역으로 넘어오고, 이 객체들이 제거되는 과정을 major GC라고 합니다.<br>
+
+GC의 종류로는 5가지 정도가 있습니다.
+- Serial GC: 싱글쓰레드로 동작하는 GC이고 다른 GC에 비해 stop-the-world 시간이 깁니다.(Mark Sweep, Compact알고리즘 사용)
+- Parallel GC: Java 8의 기본 GC. Young영역의 GC를 멀티쓰레드로 수행.
+- Parallel Old GC: Old영역에서도 멀티쓰레드로 GC 수행. Mark-Summary-Compact 알고리즘 사용.
+  - sweep: 단일쓰레드가 old영역 전체를 훑는다.
+  - summary: 멀티쓰레드가 old영역을 분리해서 훑는다.
+- CMS GC(Concurrent Mark Sweep): stop-the-world시간을 줄이기 위해 고안된 것으로 알고 있습니다.
+- G1 GC(Garbage First): Java 9이상의 기본 GC. Heap을 일정한 크기의 Region으로 나눔. Region단위로 탐색. Compact 진행
 
 #### Reference>
 - https://www.youtube.com/watch?v=Fe3TVCEJhzo&list=PL57pf2fxdxzGIVZIuVmXIAVJEBEk3bFvI&index=2
-<br>
-
-#### cf> stop-the-world
-GC를 실행하는 쓰레드 외의 모든 쓰레드가 작업을 중단하는 현상을 말합니다.<br>
 <br>
 
 ### JVM의 메모리 구조에 대해 설명
 
 ![image](https://user-images.githubusercontent.com/51109517/121143633-383bb580-c878-11eb-937f-5a79a5ccba79.png)
 
-JVM의 메모리 영역은 Method Area, Heap Area, Stack Area, PC Register, Native method stack 으로 나뉩니다.<br>
+JVM의 메모리 영역은 Method Area, Heap Area, Stack Area, PC Register, Native method stack 으로 나뉩니다.(<b>메힙스피네</b>)<br>
 이들 중에서 Heap Area는 다시 young generation과 old generation으로 나뉩니다.<br>
 young generation에는 Eden, survivor1, survivor2 영역이 있고, old generation에는 old, permanent 영역이 있습니다.<br>
-<br>
-
-### JVM의 Heap의 구조에 대해 설명
-Heap은 young generation과 old generation으로 나뉩니다.<br>
 Young Generation은 새로운 객체들이 할당되는 영역입니다. 그리고 Eden과 Survivor0, Survivor1 영역으로 다시 나뉩니다.<br>
 
 - Eden: 새로운 객체가 할당되는 영역. Eden이 꽉차면 Minor GC 발생
