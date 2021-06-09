@@ -1,4 +1,15 @@
-# Dagger
+- Activity/Fragment는 Dagger가 자동으로 생성할 수 없다.<br>
+  따라서 Activity/Fragment에서는 필드 삽입만 가능하다.<br>
+  참고로, 필드 삽입은 생성자 삽입을 할 수 없는 Android프레임워크 클래스에서만 사용해야 한다.<br>
+- DaggerActivity 혹은 DaggerFragment를 사용하지 않았을 경우, AppComponet.inject()를 호출할때<br>
+  Activity는 super.onCreate() 전에 호출<br>
+  Fragment는 
+- @Inject: Dagger그래프에서 인스턴스를 가져오고 싶을때 붙인다.
+- @Provides는 프로젝트가 소유하지 않은 클래스(Retrofit 인스턴스)를 제공하는 방법을 Dagger에게 알릴 수 있다.
+- @Binds는 인터페이스를 구현할 때 사용하기를 권장한다.(Android Developer사이트에 나와 있음)
+- 모듈은 객체를 제공하는 방식에 관한 정보를 의미론적으로 캡슐화하는 방법이다.
+- @Inject와 함께 생성자 삽입을 사용할 때는 클래스에 범위 주석을 추가하고<br>
+  Dagger 모듈을 사용할 때는 @Provides 메서드에 범위 주석을 추가한다.<br>
 
 Android에서 Dagger를 사용하기 위한 3가지 방법이 있다.
 - Component Module Scope를 모두 직접 기술해서 사용하는 방법<br>
