@@ -10,6 +10,8 @@
 - 모듈은 객체를 제공하는 방식에 관한 정보를 의미론적으로 캡슐화하는 방법이다.
 - @Inject와 함께 생성자 삽입을 사용할 때는 클래스에 범위 주석을 추가하고<br>
   Dagger 모듈을 사용할 때는 @Provides 메서드에 범위 주석을 추가한다.<br>
+- @ContributesAndroidInjector: 이 어노테이션을 붙인 메서드의 return타입에 대한 AndroidInjector를 생성한다.<br>
+  SubComponent가 없을때 사용하는 어노테이션인 것 같다.<br>
 
 Android에서 Dagger를 사용하기 위한 3가지 방법이 있다.
 - Component Module Scope를 모두 직접 기술해서 사용하는 방법<br>
