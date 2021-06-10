@@ -550,9 +550,12 @@ RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드�
 <B>Flowable에 대해 설명</B><br>
 Flowable은 RxJava2에서 새로 도입된 클래스로 배압 이슈를 위해 별도로 분리한 클래스입니다.<br>
 Flowable에서 추가로 제공하는 배압 이슈 관련 함수는 onBackpressureBuffer(), onBackpressureDrop(), onBackpressureLatest()가 있습니다.<br>
-- onBackpressureBuffer(): 배압 이슈 발생시 별도의 버퍼에 데이터를 저장한다.(디폴트로 128개의 버퍼가 있음)<br>
-- onBackpressureDrop(): 배압 이슈 발생시 해당 데이터를 무시한다.버퍼가 가득 찼을때 이후 데이터를 그냥 무시한다.<br>
-- onBackpressureLatest(): 쌓이는 데이터를 무시하면서 최신 데이터만 유지한다.<br>
+- onBackpressureBuffer(): 3가지 옵션(ERROR, DROP_OLDEST, DROP_LATEST)이 있다.<br>
+&nbsp;&nbsp;  - ERROR: Exception 발생<br>
+&nbsp;&nbsp;  - DROP_OLDEST: 버퍼 크기만큼 소비 -> 버퍼 크기만큼 남기고 모두 버림 -> 버퍼 크기만큼 소비<br>
+&nbsp;&nbsp;  - DROP_LATEST: 버퍼 크기 2배정도 소비 -> 마지막 데이터 빼고 모두 버림 -> 마지막 데이터 소비<br>
+- onBackpressureDrop(): 버퍼 크기만큼 소비 -> 남은 데이터 모두 버림<br>
+- onBackpressureLatest(): 버퍼 크기만큼 소비 -> 마지막 데이터 빼고 모두 버림 -> 마지막 데이터 소비<br>
 (Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)<br>
 <br>
 <B>배압(BackPressure)에 대해 설명</B><br>
@@ -573,29 +576,6 @@ map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새�
 <br>
 <B>구독자(Subscriber), 옵저버(Observer), 소비자(Consumer)</B><br>
 다 데이터 수신자라고 생각하면 될듯(RxJava 문서에도 명확하게 구분하고 있진 않다고 함)<br>
-<br>
-<B>Flowable의 버퍼 전략에 대해 설명</B><br>
-1. public final Flowable<T> onBackpressureBuffer()<br>
-2. public final Flowable<T> onBackpressureBuffer(boolean delayError)<br>
-3. public final Flowable<T> onBackpressureBuffer(int capacity, Action onOverflow)<br>
-4. public final Flowable<T> onBackpressureBuffer(long capacity, Action onOverflow, BackpressureOverflowStrategy overflowStrategy)<br>
-<br>
-1. public final Flowable<T> onBackpressureBuffer()<br>
-- 첫번째 오버로딩은 기본 값(128개)의 버퍼 개수가 있다
-
-2. public final Flowable<T> onBackpressureBuffer(boolean delayError)<br>
-- 두번째 오버로딩은 delayError 여부를 지정할 수 있습니다. true면 예외가 발생했을 때 버퍼에 쌓인 데이터를 모두 처리할 때까지 예외를 던지지 않고, false면 예외가 발생했을 때 바로 다운스트림에 예외를 던집니다. delayError의 기본값은 false입니다.
-
-3. public final Flowable<T> onBackpressureBuffer(int capacity, Action onOverflow)<br>
-- 세번째 오버로딩은 capacity 인자로 버퍼의 개수를 지정하고 onOverflow 인자에 버퍼가 넘쳤을 때 실행할 동작을 지정합니다.
-
-4. public final Flowable<T> onBackpressureBuffer(long capacity, Action onOverflow, BackpressureOverflowStrategy overflowStrategy)<br>
-- overflowStrategy는 버퍼가 가득 찼을 때 추가로 실행하는 전략을 지정할 수 있습니다. 옵션값은 다음과 같습니다.<br> 
-  - ERROR: 예외를 던지고 데이터 흐름을 중단합니다.<br> 
-  - DROP_LATEST: 버퍼에 쌓여 있는 최근 값을 제거합니다.<br> 
-  - DROP_OLDEST: 버퍼에 쌓여 있는 가장 오래된 값을 제거합니다.<br> 
-
-<br>
 <br>
 </div>
 </details>
