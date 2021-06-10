@@ -551,7 +551,7 @@ RxJava를 쓰지 않아도 Retrofit의 call 인터페이스의 enqueue메서드�
 Flowable은 RxJava2에서 새로 도입된 클래스로 배압 이슈를 위해 별도로 분리한 클래스입니다.<br>
 Flowable에서 추가로 제공하는 배압 이슈 관련 함수는 onBackpressureBuffer(), onBackpressureDrop(), onBackpressureLatest()가 있습니다.<br>
 - onBackpressureBuffer(): 3가지 옵션(ERROR, DROP_OLDEST, DROP_LATEST)이 있다.<br>
-&nbsp;&nbsp;  - ERROR: Exception 발생<br>
+&nbsp;&nbsp;  - ERROR: 일정양을 초과해서 생산시 Exception 발생<br>
 &nbsp;&nbsp;  - DROP_OLDEST: 버퍼 크기만큼 소비 -> 버퍼 크기만큼 남기고 모두 버림 -> 버퍼 크기만큼 소비<br>
 &nbsp;&nbsp;  - DROP_LATEST: 버퍼 크기 2배정도 소비 -> 마지막 데이터 빼고 모두 버림 -> 마지막 데이터 소비<br>
 - onBackpressureDrop(): 버퍼 크기만큼 소비 -> 남은 데이터 모두 버림<br>
