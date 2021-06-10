@@ -314,7 +314,7 @@ ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데�
 <b>LiveData에 대해 설명</b><br>
 LiveData는 데이터를 저장하고 변화를 관찰할 수 있는 Observable data holder 클래스입니다.<br>
 LiveData는 생명주기에 따라서 데이터가 변경되면, 등록된 Observer객체에게 변경 사항을 알립니다.<br>
-LiveData는 등록된 lifecycle이 활성 상태인 경우에만 데이터를 업데이트하는 특징이 있습니다.<br>
+LiveData는 추가된 lifecycleower의 상태가 STARTED나 RESUMED상태인 경우에만 데이터를 업데이트하는 특징이 있습니다.<br>
 그리고 LiveData를 상속하는 MutableLiveData가 있습니다. 차이점은 LiveData는 값을 읽을 수만 있고,<br>
 MutableLiveData는 값을 읽고 쓸 수 있는 차이점이 있습니다.<br>
 <br>
