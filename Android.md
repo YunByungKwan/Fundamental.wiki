@@ -297,11 +297,11 @@ MVP패턴은 View와 Presenter의 의존성이 높습니다.<br>
 <br>
 <B>Room에 대해 설명</B><br>
 Room은 SQLite를 좀 더 편하게 사용할 수 있는 ORM 라이브러리입니다.<br>
+컴파일 타임에 유효성 검사를 할 수 있고, 보일러플레이트 코드를 줄일 수 있는 장점이 있습니다.<br>
 <br>
 <B>ORM(Object Relational Mapping)에 대해 설명</B><br>
 ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데이터를 매핑시켜 주는 것을 말합니다.<br>
 <br>
-<b>Room과 LiveData를 함께 사용하는 경우</b><br>
 </div>
 </details>
 
