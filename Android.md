@@ -301,6 +301,7 @@ Room은 SQLite를 좀 더 편하게 사용할 수 있는 ORM 라이브러리입�
 <B>ORM(Object Relational Mapping)에 대해 설명</B><br>
 ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데이터를 매핑시켜 주는 것을 말합니다.<br>
 <br>
+<b>Room과 LiveData를 함께 사용하는 경우</b><br>
 </div>
 </details>
 
@@ -310,11 +311,18 @@ ORM(Object Relational Mapping)은 객체와 관계형 데이터베이스의 데�
 <summary>LiveData</summary>
 <div markdown="1">
 <br>
-<B>LiveData의 setValue와 postValue의 차이점에 대해서 설명</B><br>
-setValue() 함수는 메인 스레드에서 실행되고 LiveData의 값을 설정하는 함수입니다.<br>
-내부적으로는 현재 스레드가 메인 스레드인지를 판별해서 아닐 경우 exception을 던집니다.<br>
-postValue() 함수는 내부적으로 ExecutorService를 사용해서 백그라운드 스레드에서 비동기적으로 실행되고,<br>
-runnable객체를 메인 스레드로 보내서 값을 변경합니다.<br>
+<b>LiveData에 대해 설명</b><br>
+LiveData는 데이터를 저장하고 변화를 관찰할 수 있는 Observable data holder 클래스입니다.<br>
+LiveData는 생명주기에 따라서 데이터가 변경되면, 등록된 Observer객체에게 변경 사항을 알립니다.<br>
+LiveData는 등록된 lifecycle이 활성 상태인 경우에만 데이터를 업데이트하는 특징이 있습니다.<br>
+그리고 LiveData를 상속하는 MutableLiveData가 있습니다. 차이점은 LiveData는 값을 읽을 수만 있고,<br>
+MutableLiveData는 값을 읽고 쓸 수 있는 차이점이 있습니다.<br>
+<br>
+<B>MutableLiveData의 setValue와 postValue의 차이점에 대해서 설명</B><br>
+setValue() 함수는 main thread에서 실행이 보장될 때 main thread에서 값을 설정하는 함수입니다.<br>
+현재 thread가 main thread가 아닐 경우 exception이 발생합니다.<br>
+postValue() 함수는 내부적으로 runnable객체를 main thread로 보내서 값을 설정하는 함수입니다.<br>
+따라서 백그라운드 스레드에서 UI 관련 값을 변경해야 하는 경우에 사용합니다.<br>
 <br>
 </div>
 </details>
@@ -325,14 +333,22 @@ runnable객체를 메인 스레드로 보내서 값을 변경합니다.<br>
 <summary>DataBinding</summary>
 <div markdown="1">
 <br>
-<B>DataBinding에 대해서 설명</B><br>
-데이터 바인딩은 UI 요소와 데이터를 선언적 형식으로 결합할 수 있도록 도와주는 라이브러리입니다.<br>
-<br>
-<B>DataBinding을 사용하신 이유</B><br>
-DataBinding을 사용한 이유는 MVVM 패턴을 구현하기 위해서입니다. ViewModel의 LiveData를 xml에 연결하기 위해서 사용했습니다.<br>
+<B>데이터바인딩(DataBinding)에 대해서 설명</B><br>
+데이터 바인딩은 레이아웃 파일에서 View에 데이터를 결합할 수 있도록 도와주는 라이브러리입니다.<br>
+데이터 바인딩은 최상위 레이아웃을 layout태그로 감싸면, 파스칼 표기법에 의해서 Binding클래스가 생성됩니다.<br>
+이 클래스를 이용하면 findViewById없이 View에 접근할 수 있습니다.<br>
+또한 Kotlin파일에서 xml파일에 선언한 variable에 데이터를 할당하고<br>
+이 variable을 사용해서 xml에서 직접 View에 데이터를 할당할 수도 있습니다.<br>
 <br>
 <B>BindingAdapter가 무엇인지 설명</B><br>
-BindingAdapter는 View의 속성을 커스텀으로 정의해서 사용할 수 있도록 하는 역할을 합니다.<br>
+BindingAdapter는 View의 attribute를 정의하고 로직을 작성하는데 사용됩니다.<br>
+BindingAdapter어노테이션을 붙여서 정의하며 안드로이드의 기본적인 View들은 이미 BindingAdapter가 정의되어 있습니다.<br>
+만약 View의 기본 attribute와 BindingAdapter로 새롭게 정의한 attribute가 서로 겹치는 경우<br>
+새롭게 정의한 attribute가 우선 적용되는 특징이 있습니다.<br>
+<br>
+<b>Two-way-databinding에 대해 설명</b><br>
+Two-way-databinding은 @={} 으로 사용합니다.<br>
+Two-way-databinding을 사용하면 ViewModel이 있는 경우에 View에서 ViewModel로 데이터 전달이 가능합니다.<br>
 <br>
 </div>
 </details>
