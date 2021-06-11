@@ -571,6 +571,18 @@ Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있�
 <B>RxJava의 map()과 flatMap()의 차이점</B><br>
 map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
 차이점은 map()함수는 일대일로 입력값을 다른값으로 변환하지만, flatMap()함수는 일대일 혹은 일대다의 Observable을 반환합니다.<br>
+- map()
+  <pre>
+  Observable
+      .just("1", "3", "5", "7")
+      .map { t -> "$t<>" }
+      .subscribe {
+          Log.d("TAG", "$it")
+      }
+  </pre>
+- flatMap()
+
+
 map()
 flatMap()
 switchMap()
