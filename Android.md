@@ -571,6 +571,11 @@ Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있�
 <B>RxJava의 map()과 flatMap()의 차이점</B><br>
 map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
 차이점은 map()함수는 일대일로 입력값을 다른값으로 변환하지만, flatMap()함수는 일대일 혹은 일대다의 Observable을 반환합니다.<br>
+map()
+flatMap()
+switchMap()
+concatMap()
+
 <br>
 <B>구독자(Subscriber), 옵저버(Observer), 소비자(Consumer)</B><br>
 다 데이터 수신자라고 생각하면 될듯(RxJava 문서에도 명확하게 구분하고 있진 않다고 함)<br>
