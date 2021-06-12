@@ -186,7 +186,7 @@ Enum 클래스는 인터페이스 구현은 가능하지만, 상속은 불가능
 <br>
 <B>코틀린의 map과 flatMap의 차이점</B><br>
 map과 flatMap 모두 iterable한 대상을 순회하면서 그 원소를 조작할 수 있는 함수들입니다.<br>
-차이점은 flatMap 함수는 iterable한 대상의 원소를 다시 펼쳐서 반환을 합니다.<br>
+차이점은 flatMap 함수는 map과 달리 꼭 iterable한 값을 반환해야 하는 점이 다릅니다.<br>
 <br>
 </div>
 </details>
