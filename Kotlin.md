@@ -140,11 +140,11 @@ Ex) val str: String? = 128 as String 는 exception이 발생하며, val str: Str
 <summary>함수형 프로그래밍</summary>
 <div markdown="1">
 <br>
-함수형 프로그래밍이란<br>
-1. 변경 가능한 상태를 불변 상태로 만들어서 SideEffect를 없애고,<br>
-2. 모든 것은 객체이며,<br>
-3. 코드를 간결하게 해서 가독성을 높이자라는 컨셉을 가진 프로그래밍입니다.<br>
-그래서 순수 함수, 일급 객체, 고차 함수 등의 개념이 사용되는 프로그래밍입니다.<br>
+함수형 프로그래밍은 순수 함수(pure function)를 조합하고<br>
+공유 상태(shared state), 변경 가능한 데이터(mutable data) 및 부작용(side-effects)을 피해서<br>
+프로그래밍하는 것을 말합니다.<br>
+함수형 프로그래밍은 명령형(imperative)이 아닌 선언형(declarative)이며<br>
+애플리케이션의 상태는 순수 함수를 통해 전달됩니다.<br>
 </div>
 </details>
 
