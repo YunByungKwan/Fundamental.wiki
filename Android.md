@@ -568,9 +568,13 @@ Cold Observable은 구독을 할때 아이템이 발행되는 Observable입니�
 Subject클래스는 차가운 Observable을 뜨거운 Observable로 바꿔줍니다.<br>
 Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있어서 데이터를 발행할 수도 있고 데이터를 바로 처리할 수도 있습니다.<br>
 <br>
-<B>RxJava의 map()과 flatMap()의 차이점</B><br>
-map()과 flatMap()함수 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
-차이점은 map()함수는 일대일로 입력값을 다른값으로 변환하지만, flatMap()함수는 일대일 혹은 일대다의 Observable을 반환합니다.<br>
+<B>RxJava의 map(), flatMap(), concatMap(), switchMap()의 차이점</B><br>
+모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
+- map(): 1대1로 입력값을 다른값으로 변환<br>
+- flatMap(): 1대N으로 입력값을 Observable로 반환. 생산자와 소비자 속도가 다를 경우 <br>
+- concatMap(): 1대N으로 입력값을 Observable로 반환<br>
+- switchMap():<br>
+<br>
 - map()
   <pre>
   Observable
