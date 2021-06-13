@@ -571,27 +571,9 @@ Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있�
 <B>RxJava의 map(), flatMap(), concatMap(), switchMap()의 차이점</B><br>
 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
 - map(): 1대1로 입력값을 다른값으로 변환<br>
-- flatMap(): 1대N으로 입력값을 Observable로 반환. 생산자와 소비자 속도가 다를 경우 <br>
-- concatMap(): 1대N으로 입력값을 Observable로 반환<br>
-- switchMap():<br>
-<br>
-- map()
-  <pre>
-  Observable
-      .just("1", "3", "5", "7")
-      .map { t -> "$t<>" }
-      .subscribe {
-          Log.d("TAG", "$it")
-      }
-  </pre>
-- flatMap()
-
-
-map()
-flatMap()
-switchMap()
-concatMap()
-
+- flatMap(): 1대N으로 입력값을 Observable로 반환. 인터리빙(interleaving)을 허용합니다. 그래서 생산자와 소비자 속도가 다를 경우, 순서 보장이 되지 않습니다.<br>
+- concatMap(): 1대N으로 입력값을 Observable로 반환. 인터리빙(interleaving)을 허용하지 않습니다. 그래서 생산자와 소비자 속도가 다를 경우, 순서가 보장됩니다.<br>
+- switchMap(): 순서를 보장하기 위해 기존에 진행 중이던 작업을 바로 중단합니다. 그래서 여러 개의 값이 발행되었을 때 마지막에 들어온 값만 처리하고 싶을 경우에 사용합니다. 보통 동적으로 센서값을 가져올 때 사용되는 것으로 알고 있습니다.<br>
 <br>
 <B>구독자(Subscriber), 옵저버(Observer), 소비자(Consumer)</B><br>
 다 데이터 수신자라고 생각하면 될듯(RxJava 문서에도 명확하게 구분하고 있진 않다고 함)<br>
