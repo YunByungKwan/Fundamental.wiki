@@ -342,10 +342,10 @@ postValue() 함수는 내부적으로 runnable객체를 main thread로 보내서
 <br>
 <B>데이터바인딩(DataBinding)에 대해서 설명</B><br>
 데이터 바인딩은 레이아웃 파일에서 View에 데이터를 결합할 수 있도록 도와주는 라이브러리입니다.<br>
-데이터 바인딩은 최상위 레이아웃을 layout태그로 감싸면, 파스칼 표기법에 의해서 Binding클래스가 생성됩니다.<br>
-이 클래스를 이용하면 findViewById없이 View에 접근할 수 있습니다.<br>
-또한 Kotlin파일에서 xml파일에 선언한 variable에 데이터를 할당하고<br>
-이 variable을 사용해서 xml에서 직접 View에 데이터를 할당할 수도 있습니다.<br>
+레이아웃 파일에서 최상위 레이아웃을 layout태그로 감싸면, 파스칼 표기법에 의해서 Binding클래스가 생성되고<br>
+이를 이용해서 findViewById없이 View에 접근할 수 있습니다.<br>
+그리고 xml파일에서 variable태그로 데이터를 선언하고 Kotlin파일에서 연결하면<br>
+이 variable을 사용해서 xml 안에서 직접 View에 데이터를 할당할 수도 있습니다.<br>
 <br>
 <B>BindingAdapter가 무엇인지 설명</B><br>
 BindingAdapter는 View의 attribute를 정의하고 로직을 작성하는데 사용됩니다.<br>
