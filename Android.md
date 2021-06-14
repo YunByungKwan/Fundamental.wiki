@@ -569,9 +569,12 @@ RxJava에서는 배압을 컨트롤할 수 있는 Flowable클래스가 있고, �
 하지만 onBackpressureBuffer나 onBackpressureDrop, onBackpressureLatest 함수를 테스트해서 비교해본 경험이 있습니다.<br>
 <br>
 <B>Hot observable과 Cold observable의 차이점에 대해 설명</B><br>
-Hot Observable은 구독자의 존재 여부와 상관없이 데이터를 발행하는 Observable입니다.<br>
-구독자는 Hot Observable이 발행하는 데이터를 처음부터 모두 수신할 것을 보장할 수 없습니다. (Hot Observable의 예: 키보드 이벤트, 마우스 이벤트...)<br>
-Cold Observable은 구독을 할때 아이템이 발행되는 Observable입니다. (Observable, Single, Maybe등은 다 차가운 Observable)<br>
+Hot Observable은 구독자와 상관없이 데이터를 발행하는 Observable입니다.<br>
+그래서 구독자는 Hot Observable이 발행하는 데이터를 처음부터 모두 수신할 것을 보장할 수 없습니다.<br>
+마우스 이벤트, 키보드 이벤트, 센서 데이터 등이 Hot Observable입니다.<br>
+Hot Observable을 사용할 때 주의할 점은 배압을 고려해야 한다는 점입니다.<br>
+Cold Observable은 옵저버가 subscribe()함수를 호출할 때 준비된 데이터를 처음부터 발행합니다.<br>
+Observable, Single, Maybe 등은 모두 차가운 Observable입니다.<br>
 <br>
 <B>Subject클래스에 대해 설명</B><br>
 Subject클래스는 차가운 Observable을 뜨거운 Observable로 바꿔줍니다.<br>
