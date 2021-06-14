@@ -557,7 +557,9 @@ Flowable에서 추가로 제공하는 배압 이슈 관련 함수는 onBackpress
 (Flowable을 사용하는 경우: 10,000개 이상의 처리 작업, 네트워크 통신, DB 작업)<br>
 <br>
 <B>배압(BackPressure)에 대해 설명</B><br>
-배압은 소비자가 데이터를 소비하는 속도보다 생산자가 데이터를 생성하는 속도가 빠를때를 말합니다.<br>
+배압은 데이터 발행 속도와 처리 속도가 차이가 날 때 발생하는 현상을 말합니다.<br>
+RxJava에서는 배압을 컨트롤할 수 있는 Flowable클래스가 있고, 따로 서비스에 적용해보진 않아서<br>
+onBackpressureBuffer나 onBackpressureDrop, onBackpressureLatest 함수를 테스트해서 비교해본 경험만 현재 있습니다.<br>
 <br>
 <B>Hot observable과 Cold observable의 차이점에 대해 설명</B><br>
 Hot Observable은 구독자의 존재 여부와 상관없이 데이터를 발행하는 Observable입니다.<br>
