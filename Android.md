@@ -287,7 +287,8 @@ MVP패턴은 View와 Presenter의 의존성이 높습니다.<br>
 반면에 MVVM패턴은 View와 ViewModel의 의존성을 없앴기 때문에 각 계층을 독립적으로 모듈화해서 개발할 수 있습니다.<br>
 <br>
 <B>MVVM패턴의 장/단점에 대해 설명</B><br>
-MVVVM패턴은 View와 ViewModel Model별로 모듈화하기 때문에 UI관련 코드와 데이터 관련 코드를 분리할 수 있고 테스트가 수월한 장점이 있습니다.<br>
+MVVVM패턴은 View와 ViewModel Model별로 모듈화하기 때문에<br>
+UI관련 코드와 데이터 관련 코드를 분리할 수 있고 테스트가 수월한 장점이 있습니다.<br>
 또한 안드로이드에서는 보통 AAC의 ViewModel과 LiveData 그리고 Databinding을 결합해서 MVVM패턴을 구현합니다.<br>
 그래서 AAC의 ViewModel을 사용할 경우, ViewModel이 Activity나 Fragment의 라이프 사이클을 인지하고 있기 때문에<br>
 화면 회전 같은 구성 변화에도 데이터를 유지할 수 있는 장점이 있습니다.<br>
