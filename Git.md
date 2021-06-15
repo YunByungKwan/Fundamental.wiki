@@ -1,5 +1,17 @@
 # Git
 
+### fast-forward merge vs 3-way merge에 대해 설명
+fast-forward merge는 예를 들어서 같은 줄기에 master branch가 뒤에 있고 slave branch가 앞에 있다고 했을때<br>
+master branch(*)에서 `git merge slave`를 하면 단순히 master branch의 상태가 slave branch 위치로 이동하는 것을 말합니다.<br>
+3-way merge도 예를 들어서 commit0를 기준으로 slave1 branch와 slave2 branch가 각각 commit1, commit2를 해서 갈라졌다고 했을때<br>
+slave1 branch에서 `git merge slave2`를 하면 두 commit을 포함하는 새로운 commit이 생기는데 이를 3-way merge라고 합니다.<br>
+
+<br>
+
+### Interactive rebase
+
+<br>
+
 ### 개요
 <img src="https://user-images.githubusercontent.com/51109517/120794087-b9423680-c572-11eb-9444-aa4f16a04cc5.png" width=700 height=400/>
 <img src="https://user-images.githubusercontent.com/51109517/120793890-6ff1e700-c572-11eb-9a42-b9d840779d75.png" width=700 height=400/>
