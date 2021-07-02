@@ -3,6 +3,39 @@
 
 <br>
 
+### Kotlin의 sort()함수
+- java의 sort()함수이고, mergesort로 구현되어 있습니다.<br>
+  시간복잡도는 O(NlogN)입니다. 만약 input 원소들이 대략적으로 정렬되어 있을 경우에는 O(N)입니다.
+
+### HashSet
+
+- HashSet은 내부적으로 HashMap으로 구현되어 있습니다.
+- HashSet의 contains()함수도 HashMap의 containsKey()함수를 사용하고 있습니다.
+
+### HashMap
+
+- Java의 HashMap은 key, value값에 null값을 허용합니다.
+
+  ```java
+  HashMap<String, String> map = new HashMap<>();
+  map.put(null, null); // 가능함
+  ```
+
+  코틀린은 안되고 가능하게 하려면 HashMap의 데이터타입이 nullable타입이어야 합니다.
+
+  ```kotlin
+  val map1 = HashMap<String, String>() // 여기는 불가능
+  val map2 = HashMap<String?, String?>() // 여기는 가능
+  ```
+
+- 동기화 지원을 하지 않습니다.
+- 원소들의 순서를 보장해주지 않습니다. (원소가 들어온 순서대로 저장하지 않음)
+- get() 함수: O(1), put() 함수: O(1), containsKey() 함수: O(1)
+- 참고: https://docs.oracle.com/javase/6/docs/api/java/util/HashMap.html
+
+### TreeMap
+- Red-Black Tree로 이루어져 있습니다.
+
 ### Java 컴파일 과정에 대해 설명
 <b>컴파일 과정</b><br>
 먼저 자바 코드(.java)를 빌드하게 되면 자바 컴파일러에 의해서 바이트 코드(.class)로 변환됩니다.<br>
