@@ -612,6 +612,9 @@ Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있�
 - 디스패처(Dispatcher): 코루틴이 실행될 스레드를 결정(시작될 곳과 중단 후 재개될 곳을 모두 포함)<br>
   -- CommonPool
 <br>
+채널<br>
+
+<br>
 </div>
 </details>
 
