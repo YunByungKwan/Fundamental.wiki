@@ -596,6 +596,26 @@ Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있�
 <br>
 
 <details>
+<summary>Coroutines</summary>
+<div markdown="1">
+<br>
+코루틴 빌더: launch, async, runBlocking - 일시 중단 알고리즘을 만드는데 사용됨. 코루틴 빌더를 호출할 때 전달하는 코드는 일시 중단 람다이다.<br>
+일시 중단 함수(suspending functions)<br>
+- 일시 중단 함수를 만드려면 suspend 제어자만 추가하면 된다.<br>
+- 일시 중단 함수는 delay()와 같은 다른 일시 중단 함수를 직접 호출할 수 있다.<br>
+- 일시 중단 함수는 코드를 코루틴 빌더 안에 감쌀 필요가 없기 때문에 명확하고 가독성 있음.<br>
+- 일시 중단 연산은 다른 일시 중단 연산에서만 호출될 수 있다.<br>
+- 비 일시 중단 코드에서 일시 중단 함수를 호출하려면 코루틴 빌더로 감싸야 한다.<br>
+코루틴 컨텍스트(Coroutine Context)<br>
+코루틴은 항상 컨텍스트 안에서 실행된다.<br>
+컨텍스트는 코루틴이 어떻게 실행되고 동작해야 하는지를 정의할 수 있게 해주는 요소들의 그룹이다.<br>
+- 디스패처(Dispatcher): 코루틴이 실행될 스레드를 결정(시작될 곳과 중단 후 재개될 곳을 모두 포함)<br>
+  -- CommonPool
+<br>
+</div>
+</details>
+
+<details>
 <summary>Test</summary>
 <div markdown="1">
 <br>
