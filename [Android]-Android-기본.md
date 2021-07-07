@@ -5,3 +5,25 @@
   - FragmentB에서 인터페이스의 메서드를 호출한다. (인터페이스 인스턴스 생성도 여기서 해야 함)
   - 호스트 액티비티에서 인터페이스를 구현한다
   - 호스트 액티비티의 인터페이스 구현 내부에서 FragmentA의 메서드를 호출한다
+
+```kotlin
+interface FragmentListener {
+    fun onTextChange(text: String)
+}
+
+FragmentA: Fragment() {
+    fun setText(text: String) {
+        textView.text = text
+    }
+}
+
+FragmentB: Fragment() {
+    listener.onTextChange("abcd")
+}
+
+MainActivity: AppCompatActivity(), FragmentListener {
+    override fun onTextChange(text: String) {
+        fragmentA.setText(text)
+    }
+} 
+```
