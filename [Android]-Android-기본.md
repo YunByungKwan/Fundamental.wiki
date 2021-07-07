@@ -35,3 +35,7 @@ MainActivity: AppCompatActivity(), FragmentListener {
     }
 } 
 ```
+
+### 서피스뷰(SurfaceView)에 대해 설명
+일반 View들은 시스템에서 onDraw() 메서드를 호출함으로써 메인 쓰레드에서 화면을 그립니다.<br>
+이에 반해서 서피스뷰는 백그라운드 쓰레드에서 강제로 화면에 그리는 뷰를 말합니다.<br>
