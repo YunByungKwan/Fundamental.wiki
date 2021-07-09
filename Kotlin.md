@@ -200,3 +200,17 @@ map과 flatMap 모두 iterable한 대상을 순회하면서 그 원소를 조작
 <br>
 </div>
 </details>
+
+# Collection
+
+### List vs MutableList
+read-only인지 차이
+
+### ArrayList vs LinkedList
+- ArrayList
+  - 내부에 배열을 두고 데이터를 추가하면 해당 배열에 set하는 식으로 처리한다.
+  - 내부 배열의 size가 커져야 할 때 기존 배열을 copy하고 1.5배 size 늘린 새 배열을 만들어 기존 데이터를 넣는다.
+  - 데이터 접근 O(1) (index를 통해 접근하기 때문)
+  - 데이터를 중간에 삭제하거나 추가할 경우, 뒤의 데이터를 shift해야 하므로 O(N)
+  - 내부에 배열로 되어있기 때문에, 연속된 메모리 공간을 사용한다. 인덱스로 접근하면 인덱스로 접근한 원소만 가져오지 않고, 주변의 블럭도 캐시로 읽어들인다.
+- LinkedList
