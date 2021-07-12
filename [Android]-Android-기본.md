@@ -2,7 +2,27 @@
 - onSaveInstanceState()는 <U>onPause() ~ onStop()</U> 사이에 호출되며, Bundle(key, value형태로 저장)을 통해서 데이터를 저장할 수 있음
 - onRestoreInstanceState()는 <U>onStart() ~ onResume()</U> 사이에 호출되며, 저장했던 Bundle로부터 데이터를 복구할 수 있음
 <br>
-
+<B>안드로이드의 쓰레드에 대해 설명</B><br>
+안드로이드는 싱글 쓰레드 모델이 적용되고 이 쓰레드를 메인 쓰레드 또는 UI 쓰레드라고 부릅니다.<br>
+안드로이드의 UI 변경은 메인쓰레드에서만 할 수 있으며 그 이유는 멀티스레드 환경에서 UI 변경을 할 경우<br>
+교착 상태나 경합 상태 등의 문제가 발생할 수 있기 때문입니다.<br>
+(쓰레드는 1개의 Looper를 가지며, Looper는 1개의 MessageQueue를 가짐)<br>
+<br>
+<B>루퍼(Looper)와 메시지 큐, 핸들러(Handler)에 대해 설명</B><br>
+루퍼(Looper)는 자신이 속한 스레드의 MessageQueue에 추가되는 Message를 꺼내서 Handler에게 전달하는 역할을 합니다.<br>
+루퍼는 TLS(Thread Local Storage)에 저장되고 꺼내집니다.<br>
+Looper별로 메시지큐를 가집니다.<br>
+메시지큐는 Message를 담는 자료 구조입니다. 메시지큐는 LinkedBlockingQueue 구조에 가깝습니다.변수에 다음 노드에 대한 링크를 가지는 방식<br>
+핸들러(Handler)는 Message를 MessageQueue에 보내는 일(sendMessage 메서드)과<br>
+루퍼로부터 전달받은 Message를 처리하는 일(handleMessage 메서드)을 담당합니다.<br>
+핸들러는 Looper와 연결되어 있다.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+<br>
+<B>백그라운드 스레드와 메인 스레드간의 핸들러를 통한 통신 방법은</B><br>
+백그라운드 스레드에서 핸들러의 sendMessage()를 통해 메인 루퍼와 연결된 메시지큐로 메시지를 전달합니다. 메인루퍼는 메시지큐에서 메시지를 꺼내서 핸들러에 전달하면 핸들러는 이를 처리합니다. (handleMessage메서드)<br>
+<br>
+<B>핸들러 쓰레드(Handler Thread)에 대해 설명</B><br>
+핸들러 스레드(Handler Thread)는 별도의 루퍼(Looper)와 메시지 큐(Message Queue)를 가지고 있는 클래스입니다. (Java의 Thread는 안드로이드의 Looper를 별도로 가지고 있지 않기 때문에 만들어짐)<br>
+<br>
 ### Activity <-> Fragment 간 통신 방법에 대해 설명
 - Activity -> Fragment로 값 전달
   - Bundle을 사용한다.
