@@ -140,10 +140,6 @@ minSdkVersion은 애플리케이션을 실행하는데 필요한 최소 API레�
 아랍어의 경우는 텍스트를 읽는 방향이 오른쪽에서 왼쪽으로 읽는 RTL입니다.<br>
 그래서 아랍어같은 RTL 언어로 서비스를 제공할 경우 이를 설정해야 하는 것으로 알고 있습니다.<br>
 <br>
-<B>onSaveInstanceState()와 onRestoreInstanceState에 대해 설명</B><br>
-onSaveInstanceState()는 onPause() ~ onStop() 사이에 호출되며, Bundle을 통해서 데이터를 저장할 수 있습니다.<br>
-onRestoreInstanceState()는 onStart() ~ onResume() 사이에 호출되며, 저장했던 Bundle로부터 데이터를 복구할 수 있습니다.<br>
-<br>
 <B>안드로이드에서 크기를 표현하는 단위에 대해 설명</B><br>
 px : 화면상의 한 점을 의미합니다.<br>
 dp: 화면의 해상도값에 따라서 크기가 조정되는 단위입니다. 160dpi 스크린 해상도에서는 1px, 320dpi 해상도이면 2px만큼 가지는 원리입니다. (크기가 일정)<br>
