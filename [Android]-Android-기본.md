@@ -50,5 +50,5 @@ MainActivity: AppCompatActivity(), FragmentListener {
 - TextView, Button은 초기화되는데 EditText에 쓴 글자는 유지되고 있음
 
 ### 화면 회전시 초기화를 막는 방법
-- 
-- 
+- onSaveInstanceState()와 onRestoreInstanceState를 사용
+- ViewModel을 사용 (ViewModel의 일반 변수도 유지가 된다. ViewModel은 화면 회전해도 init이 계속 불리지 않음)
