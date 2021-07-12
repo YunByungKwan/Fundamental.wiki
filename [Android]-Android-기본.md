@@ -1,5 +1,5 @@
 ### onSaveInstanceState()와 onRestoreInstanceState에 대해 설명
-- onSaveInstanceState()는 <U>onPause() ~ onStop()</U> 사이에 호출되며, Bundle을 통해서 데이터를 저장할 수 있음
+- onSaveInstanceState()는 <U>onPause() ~ onStop()</U> 사이에 호출되며, Bundle(key, value형태로 저장)을 통해서 데이터를 저장할 수 있음
 - onRestoreInstanceState()는 <U>onStart() ~ onResume()</U> 사이에 호출되며, 저장했던 Bundle로부터 데이터를 복구할 수 있음
 <br>
 
