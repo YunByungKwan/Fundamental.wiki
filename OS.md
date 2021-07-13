@@ -53,7 +53,12 @@ Task의 대부분의 정보는 Register에 저장되고 PCB(Process Control Bloc
   - 자원을 공유하는 만큼 충돌을 주의해야 합니다.(Thread-safe하도록)
   - Ex) Web Server
 
-### 멀티 쓰레드가 멀티 프로세스보다 Context Switching 비용이 더 적은 이유?
+### `멀티 프로세스`보다 `멀티 쓰레드`가 Context Switching 비용이 더 적은 이유?
+- `멀티 프로세스`의 경우
+  - Context Switching 발생 시 CPU의 Cache영역과 메모리에 `code`, `data`, `heap`영역의 데이터들을 내리고 전환된 프로세스의 `code`, `data`, `heap` 영역 데이터를 새로 올려야 함
+  - CPU의 Register에 해당 프로세스의 Register들을 올려야 한다.
+- `멀티 쓰레드`의 경우
+  - CPU의 Register에 해당 쓰레드의 Register들만 교체하면 된다.
 
 ### 싱글 코어(Single-Core) vs 멀티 코어(Multi-Core)
 - `싱글 코어`는 싱글 코어를 가진 CPU가 여러 개의 실행 단위를 처리할 때 짧은 텀으로 여러 실행 단위를 번갈아 가면서 실행해서 <B>마치 동시에 진행되는 것처럼 보이는 것</B>을 말합니다. (동시성)
