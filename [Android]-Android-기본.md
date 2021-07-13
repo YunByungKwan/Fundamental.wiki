@@ -20,8 +20,13 @@ Looper별로 메시지큐를 가집니다.<br>
 <B>백그라운드 스레드와 메인 스레드간의 핸들러를 통한 통신 방법은</B><br>
 백그라운드 스레드에서 핸들러의 sendMessage()를 통해 메인 루퍼와 연결된 메시지큐로 메시지를 전달합니다. 메인루퍼는 메시지큐에서 메시지를 꺼내서 핸들러에 전달하면 핸들러는 이를 처리합니다. (handleMessage메서드)<br>
 <br>
-<B>핸들러 쓰레드(Handler Thread)에 대해 설명</B><br>
-핸들러 스레드(Handler Thread)는 별도의 루퍼(Looper)와 메시지 큐(Message Queue)를 가지고 있는 클래스입니다. (Java의 Thread는 안드로이드의 Looper를 별도로 가지고 있지 않기 때문에 만들어짐)<br>
+
+### 핸들러 쓰레드(Handler Thread)에 대해 설명
+
+HandlerThread는 Thread를 상속하고, 내부적으로 Looper를 가지고 있는 클래스입니다.<br>
+HandlerThread는 UI와 관련없지만 단일 스레드에서 순차적인 작업이 필요할 경우 사용될 수 있습니다.<br>
+예를 들면 좋아요 버튼이 있고 사용자가 이를 눌렀다 취소했다 하는 경우나 체크박스 선택/해제시 이를 별도 DB에 상태값을 저장할 때 사용될 수 있습니다.<br>
+
 <br>
 ### Activity <-> Fragment 간 통신 방법에 대해 설명
 - Activity -> Fragment로 값 전달
