@@ -9,13 +9,49 @@
 - Thread X [Core 1]: ---------Task #1--------->
 - Thread Y [Core 2]: ---------Task #2--------->
 
+### CoroutineContext(인터페이스임)
+- 코루틴 컨텍스트(CoroutineContext)에는 코루틴 컨텍스트를 상속한 요소(Element) 들이 등록될 수 있고, 각 요소들이 등록 될때는 요소의 고유한 키를 기반으로 등록된다.
+- CoroutineContext의 구현체는 3가지 종류가 있다.
+  - EmptyCoroutineContext: 특별히 컨텍스트가 명시되지 않을 경우 이 singleton 객체가 사용됩니다.
+  - CombinedContext: 두개 이상의 컨텍스트가 명시되면 컨텍스트 간 연결을 위한 컨테이너 역할을 하는 컨텍스트 입니다.
+  - Element: 컨텍스트의 각 요소들도 CoroutineContext 를 구현합니다.
 
-### runBlocking
-- 현재 스레드를 blocking하고 동작한다. 그래서 안드로이드에서 UI스레드에서 호출할 경우 ANR이 발생할 수 있다.
-- IO스케줄러로 들어오는 데이터를 Flow를 활용해 데이터를 처리하고 싶을때 or Unit test 코드를 작성할 때 빼고는 안쓰는게 좋다고 한다.
+### CoroutineScope
+- 기본적으로 CoroutineContext 하나만 멤버 속성으로 정의하고 있는 인터페이스
 
-### GlobalScope
-- GlobalScope는 앱 동작 중 하나만 생성되는 싱글톤(CoroutineScope를 상속받는)
+  ```kotlin
+  public interface CoroutineScope {
+      public val coroutineContext: CoroutineContext
+  }
+  ```
+- GlobalScope
+
+  ```kotlin
+  object GlobalScope : CoroutineScope {
+      override val coroutineContext: CoroutineContext get() = EmptyCoroutineContext
+  }
+  ```
+
+### Coroutine Dispatcher
+- 코루틴을 시작하거나 재개할 스레드를 결정하기 위해 코루틴 디스패처가 사용된다
+- 모든 코루틴 디스패처는 CoroutineDispatcher 인터페이스를 구현해야 한다.
+- 코루틴 스코프에 디스패처가 설정되어 있지 않으면 기본적으로 Dispatchers.Default를 사용
+- 혹은 사전에 미리 정의된 Dispatcher를 사용 (Default, IO, Main, Unconfined)
+  - Main: 애플리케이션 메인 스레드(single thread)에서 EventLoop를 이용해 코루틴의 실행을 스케쥴링함
+  - Default: CPU사용이 주를 이루는 작업에 사용
+  - IO: Network, Disk I/O가 주를 이루는 작업에 사용
+  - Unconfined: 코루틴(Continuation)이 재개(suspend->resume) 되는 스레드에서 바로 실행
+- 혹은 dispatcher를 직접 구현해서 코루틴 빌더의 CoroutineContext 파라미터로 전달
+
+### Coroutine Builder
+- 일시 중단 람다를 받아 그것을 실행시키는 코루틴을 생성하는 함수
+  - async()
+  - launch()
+  - runBlocking()
+    - 주어진 블록이 완료될 때까지 현재 스레드를 멈추는 새로운 코루틴을 생성하여 실행하는 코루틴 빌더
+    - IO스케줄러로 들어오는 데이터를 Flow를 활용해 데이터를 처리하고 싶을때 or Unit test 코드를 작성할 때 빼고는 안쓰는게 좋다고 한다.
+  - withContext
+
 
 ### launch vs async(CoroutineScope의 확장함수)
 - launch는 Job을 반환한다.
@@ -51,12 +87,3 @@
 - 뮤텍스(Mutexes): 크리티컬 존 영역을 정의해 한 번에 하나의 스레드만 실행할 수 있도록 하는 동기화 메커니즘. 크리티컬 존에 액세스하려는 코루틴은 이전 코루틴이 크리티컬 존을 빠져나올 때까지 일시 정지된다.
 - 스레드 한정(Thread confinement): 코루틴의 실행을 제한해서 지정된 스레드에서만 실행하도록 하는 기능
 - 생성자: 필요에 따라 정보를 생성할 수 있고 새로운 정보가 필요하지 않을 때 일시 중단될 수 있는 데이터 소스
-
-코루틴 디스패처: 코루틴을 시작하거나 재개할 스레드를 결정하기 위해 코루틴 디스패처가 사용된다. 모든 코루틴 디스패처는 CoroutineDispatcher 인터페이스를 구현해야 한다.
-- DefaultDispatcher
-- Unconfined
-
-코루틴 빌더: 일시 중단 람다를 받아 그것을 실행시키는 코루틴을 생성하는 함수
-- async()
-- launch()
-- runBlocking()
