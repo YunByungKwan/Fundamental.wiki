@@ -11,6 +11,7 @@
 
 ### CoroutineContext(인터페이스임)
 - 코루틴 컨텍스트(CoroutineContext)에는 코루틴 컨텍스트를 상속한 요소(Element) 들이 등록될 수 있고, 각 요소들이 등록 될때는 요소의 고유한 키를 기반으로 등록된다.
+- 코루틴 이름, 실행 스레드, 예외 핸들러 등이 정의된 코루틴의 실행 환경 정보라고 생각해도 좋음
 - CoroutineContext의 구현체는 3가지 종류가 있다.
   - EmptyCoroutineContext: 특별히 컨텍스트가 명시되지 않을 경우 이 singleton 객체가 사용됩니다.
   - CombinedContext: 두개 이상의 컨텍스트가 명시되면 컨텍스트 간 연결을 위한 컨테이너 역할을 하는 컨텍스트 입니다.
