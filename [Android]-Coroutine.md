@@ -51,8 +51,10 @@
     - 주어진 블록이 완료될 때까지 현재 스레드를 멈추는 새로운 코루틴을 생성하여 실행하는 코루틴 빌더
     - IO스케줄러로 들어오는 데이터를 Flow를 활용해 데이터를 처리하고 싶을때 or Unit test 코드를 작성할 때 빼고는 안쓰는게 좋다고 한다.
   - withContext
+  - produce
 
-
+### 채널(Channel)
+- 서로 다른 코루틴 간에 데이터를 공유할 수 있도록 도와줌
 ### launch vs async(CoroutineScope의 확장함수)
 - launch는 Job을 반환한다.
 - async는 Deferred<T> 객체를 반환한다.
