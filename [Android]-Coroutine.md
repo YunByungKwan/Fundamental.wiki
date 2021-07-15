@@ -60,6 +60,8 @@
 - launch는 Job을 반환한다.
 - async는 Deferred<T> 객체를 반환한다.
 
+- async 코루틴 빌더는 항상 모든 예외들을 잡아 결과 객체인 Deferred객체를 통해 노출합니다. 그러므로 이러한 코루틴 빌더의 CoroutineExceptionHandler 역시 아무런 효과가 없다.
+
 ### Job vs Deferred
 - Job은 아무 타입 파라미터가 없다.
 - Deferred는 타입 파라미터가 있는 제네릭 타입
