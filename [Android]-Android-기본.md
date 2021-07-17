@@ -67,8 +67,12 @@ MainActivity: AppCompatActivity(), FragmentListener {
 ```
 
 ### 서피스뷰(SurfaceView)에 대해 설명
+- Android의 일반 View들은 Main Thread에서 GDI Thread를 통해 Surface에 그려지게 된다.
+- SurfaceView는 GDI Thread가 아닌 다른 Thread에서 그린다.
 일반 View들은 시스템에서 onDraw() 메서드를 호출함으로써 메인 쓰레드에서 화면을 그립니다.<br>
 이에 반해서 서피스뷰는 백그라운드 쓰레드에서 강제로 화면에 그리는 뷰를 말합니다.<br>
+- SurfaceHolder(interface)가 있다. Surface를 가지고 있으며 surface를 관리한다.
+- 더블 버퍼링 기법을 사용. SurfaceHolder가 Surface에 미리 그리고, 이 Surface가 SurfaceView에 반영되는 방식.
 
 ### 화면 회전시 사라지는 것
 - 액티비티 내 변수는 값이 초기화된다.
