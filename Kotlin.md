@@ -9,20 +9,19 @@ Kotlin의 data class는 Java class와 달리 equals(), hashCode(), toString(), c
 Kotlin의 범위 지정 함수는 apply, also, run, let, with가 있습니다.<br>
 <img src="https://miro.medium.com/max/10840/1*qgUKSwzEicuHwaQBgN5UFw.png" alt="My Image">
 
+### 코틀린의 장점에 대해 설명
+- Java와 똑같이 JVM에서 동작하기 때문에 Java와 Kotlin을 같이 사용해도 문제가 없다는 장점
+- 타입 추론 기능이 있어서 데이터 타입을 하나 하나 명시하지 않아도 되는 장점
+- null값에 대해서 let함수나 앨비스 연산자, safe call 등을 사용하면 Java에 비해 훨씬 null값에 안정적인 코드를 작성할 수 있는 장점
+- apply() 함수로 객체의 프로퍼티를 변경하거나 대입할 때 좀 더 연관성 있게 코드를 작성할 수 있는 장점
+
 <br>
 
 <details>
 <summary>코틀린 특징</summary>
 <div markdown="1">
 <br>
-<B>코틀린의 장점에 대해 설명</B><br>
-1. 자바와 100% 상호 호환되며 JVM에서 동작합니다.<br>
-2. 타입 추론 기능이 있습니다.<br>
-3. 객체 지향 프로그래밍과 함수형 프로그래밍이 모두 가능합니다.<br>
-4. null값에 대해 안정적입니다.<br>
-- 코틀린은 기본적으로 null을 허용하지 않고, null을 허용하는 nullable타입이 따로 존재합니다.<br>
-- safe call 등을 사용해서 null에 대해 안전하게 코드를 작성할 수 있습니다.<br>
-<br>
+
 <B>정적 타입 언어와 동적 타입 언어에 대해 설명</B><br>
 1. 정적 타입 언어란 데이터 타입을 컴파일 시점에 결정하는 언어입니다.(ex. c++, java)<br>
 2. 동적 타입 언어란 데이터 타입을 런타임에 결정하는 언어입니다.(ex. python, javascript)<br>
