@@ -5,6 +5,13 @@ RxJava는 Reactive Programming을 자바에서 할 수 있도록 도와주는 �
 Reactive Programming은 데이터 흐름과 변화의 전달에 관한 프로그래밍 패러다임으로,<br>
 데이터의 흐름을 먼저 정의하고, 데이터가 변경 되었을 때 연관되는 함수나 수식이 업데이트 되는 방식입니다.<br>
 
+### Subject클래스에 대해 설명
+Subject클래스는 Observable클래스을 상속하고 Observer인터페이스를 구현하는 클래스입니다.<br>
+때문에 데이터 흐름을 발행할 수도 있고, 데이터를 구독할 수도 있습니다.<br>
+그래서 Cold Observable을 구독한 다음 이를 다시 방출함으로써 Hot Observable로 바꾸는 역할도 할 수 있는 클래스입니다.<br>
+제가 Subject를 사용해 봤던 건 안드로이드에서 백버튼 눌러서 종료할 시에 BehaviorSubject로 구현했던 경험이 있습니다.<br>
+
+
 ----------------------------------------
 
 <details>
@@ -98,10 +105,7 @@ Hot Observable을 사용할 때 주의할 점은 배압을 고려해야 한다�
 Cold Observable은 옵저버가 subscribe()함수를 호출할 때 준비된 데이터를 처음부터 발행합니다.<br>
 Observable, Single, Maybe 등은 모두 차가운 Observable입니다.<br>
 <br>
-<B>Subject클래스에 대해 설명</B><br>
-Subject클래스는 차가운 Observable을 뜨거운 Observable로 바꿔줍니다.<br>
-Subject의 특성은 Observable과 구독자의 특성을 모두 가지고 있어서 데이터를 발행할 수도 있고 데이터를 바로 처리할 수도 있습니다.<br>
-<br>
+
 <B>RxJava의 map(), flatMap(), concatMap(), switchMap()의 차이점</B><br>
 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
 - map(): 1대1로 입력값을 다른값으로 변환<br>
