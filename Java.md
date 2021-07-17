@@ -277,3 +277,38 @@ throws exception을 이용해서 발생하는 예외의 책임을 메서드를 �
 인터페이스를 사용하는 경우는 여러 클래스들이 공통된 어떤 기능을 사용할 경우 인터페이스로 공통된 기능을 정의하고 각각 클래스에 맞게 구현할 수 있습니다.<br>
 추상클래스를 사용하는 경우도 역시 공통된 기능을 갖는다면 추상클래스를 상속해서 사용합니다.<br>
 두개를 나눠 놓은 이유는 자바가 다중 상속이 불가능하기 때문에 추상클래스만으로 묶을 수 없는 다른 공통 기능들을 인터페이스를 통해서 묶을 수 있다고 생각합니다.<br>
+
+### synchronized 키워드
+synchronized는 동기화할 때 사용되는 키워드입니다.<br>
+synchronized 블록을 만들거나 메서드에 붙여서 사용하며<br>
+이는 멀티스레드 환경에서 한 스레드만 접근할 수 있음을 보장해줍니다.<br>
+
+  ```java
+  synchronized(obj) {
+      // 임계 영역
+  }
+  // 둘 다 같은 코드
+  obj.intrinsicLock.lock();
+  try {
+      // 임계 영역
+  } finally {
+      obj.intrinsicLock.unlock();
+  }
+  ```
+
+- 메서드에 사용할 경우는 아래와 같다
+  
+  ```java
+  public synchronized void method() {
+      // ...
+  }
+  // 둘 다 같은 코드
+  public void method() {
+      this.intrinsicLock.lock();
+      try {
+          // ...
+      } finally {
+          this.intrinsicLock.unlock();
+      }
+  }
+  ```
