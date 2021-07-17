@@ -1,12 +1,14 @@
 ## Kotlin
 
+### Kotlin의 data class와 Java의 class의 차이점에 대해 설명
+
+Kotlin의 data class는 Java class와 달리 equals(), hashCode(), toString(), copy() 메소드를 자동으로 만들어 줍니다.<br>
+또 다른 특징으로는 상속이 불가능하고, getter/setter 메서드를 별도로 정의하지 않아도 되서 편리하다는 장점이 있습니다.<br>
+
+
 <details>
 <summary>코틀린 특징</summary>
 <div markdown="1">
-<br>
-<B>코틀린의 data class와 자바의 class의 차이점에 대해 설명</B><br>
-코틀린의 data class는 내부적으로 equals(), hashCode(), toString(), component(), copy() 5가지 함수를 포함합니다.<br>
-또한 data class는 내부적으로 getter/setter가 구현되어 있기 때문에 보일러 플레이트 코드를 줄일 수 있습니다.<br>
 <br>
 <B>코틀린의 장점에 대해 설명</B><br>
 1. 자바와 100% 상호 호환되며 JVM에서 동작합니다.<br>
