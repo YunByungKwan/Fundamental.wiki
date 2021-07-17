@@ -5,6 +5,11 @@
 Kotlin의 data class는 Java class와 달리 equals(), hashCode(), toString(), copy() 메소드를 자동으로 만들어 줍니다.<br>
 또 다른 특징으로는 상속이 불가능하고, getter/setter 메서드를 별도로 정의하지 않아도 되서 편리하다는 장점이 있습니다.<br>
 
+### Kotlin의 범위 지정 함수에 대해 설명
+Kotlin의 범위 지정 함수는 apply, also, run, let, with가 있습니다.<br>
+<img src="https://miro.medium.com/max/10840/1*qgUKSwzEicuHwaQBgN5UFw.png" alt="My Image">
+
+<br>
 
 <details>
 <summary>코틀린 특징</summary>
@@ -52,20 +57,6 @@ final키워드가 붙습니다.<br>
 open 키워드를 사용합니다.<br>
 오버라이드하고 싶은 메서드나 프로퍼티도 open을 붙여야 합니다.<br>
 <br>
-</div>
-</details>
-
-<br>
-
-<details>
-<summary>apply, run, with, also, let</summary>
-<div markdown="1">
-<img src="https://miro.medium.com/max/10840/1*qgUKSwzEicuHwaQBgN5UFw.png" alt="My Image"><br>
-1. run – this, 블록 내 마지막값의 타입 반환<br>
-2. with – this, 블록 내 마지막값의 타입 반환<br>
-3. apply – this, 원래 객체 타입 반환<br>
-4. also – it, 원래 객체 타입 반환<br>
-5. let – it, 블록 내 마지막값의 타입 반환<br>
 </div>
 </details>
 
