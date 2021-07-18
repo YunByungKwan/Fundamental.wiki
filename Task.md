@@ -12,6 +12,51 @@
   - <B>퀸 케이크(버전 10) 29</B>
   - 레드벨벳 케이크(버전 11) 30
 
+### 프로젝트를 어떻게 설계했는지 설명해 주세요.
+먼저 크게 data, di, ui, util로 나뉩니다.<br>
+프로젝트 구조는 안드로이드 공식 앱 아키텍처를 참고했고<br>
+jetpack에 있는 ViewModel과 LiveData, Databinding을 사용해서 설계하였습니다.<br>
+<br>
+그래서 data를 보시면<br>
+entity폴더에는 프로젝트에 필요한 데이터 클래스들이 있고<br>
+remote폴더에는 Retrofit관련 service 인터페이스 파일과 remoteDataSource가 있습니다.<br>
+repository폴더에는 repository가 있습니다.<br>
+<br>
+그리고 의존성 주입을 위해서 dagger를 사용했습니다.<br>
+의존성 주입을 한 이유는 유닛 테스트를 위해서 도입했습니다.<br>
+그래서 di폴더에는 dagger에 필요한 파일들이 있습니다.<br>
+<br>
+ui폴더에는 Activity와 ViewModel이 있고,<br>
+MainActivity Recyclerview에 사용되는 ListAdapter파일과 BindingAdapter파일이 있습니다.<br>
+추가적으로 MainActivity와 관련된 dagger component와 module파일이 있습니다.<br>
+<br>
+util폴더에는 dagger 적용을 위해서 application클래스가 있고<br>
+카테고리의 코드를 저장하는 Category클래스 파일,<br>
+기타 상수들 저장하는 Constants파일,<br>
+그리고 권한 권련된 object파일이 있고<br>
+View관련 확장함수들을 정의한 ViewExt파일이 있습니다.<br>
+<br>
+위부터 조금 세부적으로 말씀드리자면<br>
+<br>
+entity는 API관련 클래스들이고 하나 추가한 게 Coordinate 클래스입니다.<br>
+Coordinate클래스는 카카오맵의 지도 중심 좌표를 저장하기 위해서 정의했습니다. <br>
+<br>
+remote는 네트워크 통신시 retrofit을 사용했습니다. 그리고 비동기 통신에 coroutine을 사용했습니다.<br>
+그래서 api함수를 suspend로 만들었고 remoteDataSource에서 이 api함수를 리턴합니다.<br>
+<br>
+repository에서는 remoteDataSource 의존성을 주입 받아서 remoteDataSource 관련 함수를 리턴합니다.<br>
+그리고 Room으로 네트워크 캐싱 추가할까 잠깐 고민했지만, 인터넷이 끊겼을 경우 카카오 맵이 일단 보이지 않기 때문에<br>
+캐싱은 불필요할 거 같다는 생각이 들어서 별도로 추가하지 않았습니다.<br>
+<br>
+이제 ui쪽으로 넘어가면<br>
+먼저 과제가 앰뷸런스 운전사가 보는 앱이기 때문에 지도가 작으면 화날 것이라고 생각이 들었습니다.<br>
+그래서 리사이클러뷰를 접을 수 있게 모션 레이아웃을 추가했습니다. 그리고 지도 앱이다 보니 화면을 가로로 돌려서<br>
+많이 볼 것이라고 생각했습니다. 그래서 화면 회전해도 원래 데이터를 들고 있기 위해서 ViewModel에서<br>
+화면 중심 좌표, 검색 카테고리, ... 를 정의했습니다.<br>
+<br>
+MainActivity를 보면 크게 onClick함수들, listener, 마커 어뎁터가 있습니다.<br>
+<br>
+
 ### Permission
 - 위치 권한(ACCESS_FINE_LOCATION)을 왜 요청해야 하는지?
   - 위험 권한이기 때문에
