@@ -4,8 +4,8 @@
 처음에 레이아웃 파일에서 최상위 레이아웃을 layout태그로 감싸면, 레이아웃에 대한 Binding클래스가 생성되고<br>
 BindingImpl 클래스도 생성이 됩니다.<br>
 실제 데이터의 맵핑은 BindingImpl클래스에서 이루어집니다.<br>
-제가 실제로 확인해봤을때 BindingImpl클래스의 executeBindings 함수 내부에서 TextViewBindingAdapter의 setText()함수를<br>
-사용해서 맵핑되는 것으로 봤습니다.<br>
+제가 실제로 확인해봤을때 BindingImpl클래스의 executeBindings 함수 내부에서<br>
+TextViewBindingAdapter의 setText()함수를 사용해서 맵핑되는 것으로 봤습니다.<br>
 
 ### BindingAdapter가 무엇인지 설명
 BindingAdapter는 View의 attribute를 정의하고 로직을 작성하는데 사용됩니다.<br>
