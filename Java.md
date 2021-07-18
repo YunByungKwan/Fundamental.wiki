@@ -142,6 +142,34 @@ ForkJoinPool은 앞선 예시처럼 쓰레드풀에 3개의 쓰레드가 있을 
   ```
 - Future인터페이스를 구현한 CompletableFuture 클래스는 블로킹 없이 결과가 나오는 즉시 처리할 수 있다.
 
+### static키워드에 대해 설명
+static키워드를 사용한 변수나 함수는 클래스 로더가 클래스를 로딩해서 메소드 메모리 영역에 적재할때 함께 올라갑니다.<br>
+따라서 클래스 로딩이 끝나는 즉시 바로 사용할 수 있습니다.<br>
+
+### static 변수와 인스턴스 변수는 어떤 차이가 있는지
+static 변수는 static영역에 저장되며 모든 객체가 메모리를 공유하고, GC가 관여를 안합니다.<br>
+인스턴스 변수는 heap영역에 할당되며 GC가 관리합니다.<br>
+
+### 언제 static키워드를 사용해야 되나요
+클래스를 설계할 때 멤버 변수 중  모든 인스턴스에 공통적으로 사용해야 하는 변수가 있다면 static 키워드를 붙입니다.<br>
+또한, 메서드 내에서 인스턴스 변수를 사용하지 않는다면 static을 붙이는 것이 좋다고 생각합니다.<br>
+
+### static키워드가 붙으면 메모리의 어디에 위치하게 되나요
+Method Area에 위치하게 됩니다.
+
+### Error와 Exception의 차이점에 대해 설명
+Error는 시스템 레벨에서 발생하는 메모리 부족이나 스택오버플로우와 같이 발생하면 복구할 수 없는 심각한 오류를 말하고, Exception은 발생하더라도 수습할 수 있는 비교적 덜 심각한 오류입니다.<br>
+Error의 상황을 미리 미연에 방지하기 위해서 Exception 상황을 만들 수 있으며, 자바에서는 try-catch문으로 Exception handling을 할 수 있습니다.<br>
+
+### Unchecked Exception, Checked Exception 차이에 대해 설명
+Checked Exception은 예외처리가 필수이며 처리하지 않으면 컴파일되지 않습니다.<br>
+예시로는 IOException, SQLException 등이 있습니다.<br>
+Unchecked Exception은 컴파일 때 체크되지 않고, 런타임에 발생하는 Exception을 말합니다.<br>
+예시로는 NullPointerException 등이 있습니다.<br>
+
+### Exception handling의 방법은 어떤 것들이 있나요
+Try-catch문을 통해서 직접 예외 처리를 하는 방식과<br>
+throws exception을 이용해서 발생하는 예외의 책임을 메서드를 호출하는 쪽으로 넘기는 방식이 있습니다.<br>
 
 ------------------------
 
@@ -264,20 +292,7 @@ Ex) Person person = new Student();
 Student student = (Student) person;
 ```
 
-### static키워드에 대해 설명
-static키워드를 사용한 변수나 함수는 클래스 로더가 클래스를 로딩해서 메소드 메모리 영역에 적재할때 함께 올라갑니다.<br>
-따라서 클래스 로딩이 끝나는 즉시 바로 사용할 수 있습니다.<br>
 
-### static 변수와 인스턴스 변수는 어떤 차이가 있는지
-static 변수는 static영역에 저장되며 모든 객체가 메모리를 공유하고, GC가 관여를 안합니다.<br>
-인스턴스 변수는 heap영역에 할당되며 GC가 관리합니다.<br>
-
-### 언제 static키워드를 사용해야 되나요
-클래스를 설계할 때 멤버 변수 중  모든 인스턴스에 공통적으로 사용해야 하는 변수가 있다면 static 키워드를 붙입니다.<br>
-또한, 메서드 내에서 인스턴스 변수를 사용하지 않는다면 static을 붙이는 것이 좋다고 생각합니다.<br>
-
-### static키워드가 붙으면 메모리의 어디에 위치하게 되나요
-Method Area에 위치하게 됩니다.
 
 ### 클래스 변수, 인스턴스 변수, 클래스 메서드, 인스턴스 메서드에 대해 설명
 - 인스턴스 변수는 클래스 영역에 선언된 변수로 인스턴스가 생성될 때 메모리에 할당됩니다. 각 인스턴스마다 고유의 값을 가져야 할 경우 인스턴스 변수를 사용합니다.
@@ -296,19 +311,7 @@ public class Test {
 }
 ```
 
-### Error와 Exception의 차이점에 대해 설명
-Error는 시스템 레벨에서 발생하는 메모리 부족이나 스택오버플로우와 같이 발생하면 복구할 수 없는 심각한 오류를 말하고, Exception은 발생하더라도 수습할 수 있는 비교적 덜 심각한 오류입니다.<br>
-Error의 상황을 미리 미연에 방지하기 위해서 Exception 상황을 만들 수 있으며, 자바에서는 try-catch문으로 Exception handling을 할 수 있습니다.<br>
 
-### Unchecked Exception, Checked Exception 차이에 대해 설명
-Checked Exception은 예외처리가 필수이며 처리하지 않으면 컴파일되지 않습니다.<br>
-예시로는 IOException, SQLException 등이 있습니다.<br>
-Unchecked Exception은 컴파일 때 체크되지 않고, 런타임에 발생하는 Exception을 말합니다.<br>
-예시로는 NullPointerException 등이 있습니다.<br>
-
-### Exception handling의 방법은 어떤 것들이 있나요
-Try-catch문을 통해서 직접 예외 처리를 하는 방식과<br>
-throws exception을 이용해서 발생하는 예외의 책임을 메서드를 호출하는 쪽으로 넘기는 방식이 있습니다.<br>
 
 ### 인터페이스(interface)와 추상클래스(abstract class)에 대한 설명과 언제 사용하는지
 인터페이스는 기본 설계도라고 할 수 있습니다. 구현이 필요한 메서드들을 정의하며, 자바8부터는 default키워드를 통해 구현도 가능합니다.<br>
