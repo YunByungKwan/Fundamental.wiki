@@ -7,6 +7,11 @@ functionA는 컴파일되면 switch문이 생기고 각 suspend 함수가 switch
 이 라벨이 위치를 나타냅니다.<br>
 그리고 상태 머신 객체가 생겨서 현재 상태를 저장하고, 파라미터에는 continuation이 추가되서 여기에 값을 넘깁니다.<br>
 
+### viewModelScope
+viewModelScope 안에 정의된 코루틴들은 ViewModel이 제거되었을 때 자동으로 취소되기 때문에 편리하다.
+
+### SupervisorJob?
+
 ### `동시성` vs `병렬성`
 `동시성`은 <U><B>단일 코어</B></U>에서 예를 들어 <U>2개 쓰레드(Thread A, Thread B)</U>가 번갈아가면서 작업을 수행하는 것을 말함<br>
 동시에 처리되는 것처럼 보이지만 사실 단일 코어이기 때문에 Task #1, Task #2를 번갈아 가면서 수행하는 것임.<br>
