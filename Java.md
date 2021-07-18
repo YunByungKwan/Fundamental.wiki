@@ -12,7 +12,7 @@
 ### GC(Garbage Collection)에 대해 설명
 GC는 JVM의 Heap 영역에서 사용하지 않는 객체를 삭제하는 프로세스를 말합니다.<br>
 GC는 Mark and Sweep 알고리즘을 기반으로 동작합니다.<br>
-- Mark는 GC Root로부터 모든 변수를 스캔하면서 각각 어떤 객체를 참조하고 있는지 찾아서 마킹하는 과정을 말합니다.<br>
+- Mark는 GC Root로부터 모든 변수를 스캔하면서 객체를 참조하고 있는 변수를 마킹하는 과정을 말합니다.<br>
   이때 참조되고 있는 reachable한 객체와 참조되고 있지 않은 unreachable한 객체로 나뉩니다.<br>
 - Sweep은 이 Unreachable한 객체들을 Heap에서 제거하는 과정을 말합니다.<br>
 
