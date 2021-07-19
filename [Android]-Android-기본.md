@@ -81,3 +81,18 @@ MainActivity: AppCompatActivity(), FragmentListener {
 ### 화면 회전시 초기화를 막는 방법
 - onSaveInstanceState()와 onRestoreInstanceState를 사용
 - ViewModel을 사용 (ViewModel의 일반 변수도 유지가 된다. ViewModel은 화면 회전해도 init이 계속 불리지 않음)
+
+### 안드로이드에서 크기를 표현하는 단위에 대해 설명
+px : 화면상의 한 점을 의미합니다.<br>
+dp: 화면의 해상도값에 따라서 크기가 조정되는 단위입니다. 160dpi 스크린 해상도에서는 1px, 320dpi 해상도이면 2px만큼 가지는 원리입니다. (크기가 일정)<br>
+sp: 텍스트에 적용하기 위해 만들어진 단위입니다. sp는 안드로이드 OS의 글자 크기 설정에서 변경하면 그대로 변경 사항이 적용됩니다.<br>
+
+#### Android의 화면 밀도
+|단위|밀도|수치|
+|:---:|:---:|:---:|
+||||
+||||
+||||
+||||
+||||
+<br>
