@@ -5,6 +5,10 @@ RxJava는 Reactive Programming을 자바에서 할 수 있도록 도와주는 �
 Reactive Programming은 데이터 흐름과 변화의 전달에 관한 프로그래밍 패러다임으로,<br>
 데이터의 흐름을 먼저 정의하고, 데이터가 변경 되었을 때 연관되는 함수나 수식이 업데이트 되는 방식입니다.<br>
 
+### 옵저버 패턴(Observer Pattern)에 대해서 설명
+옵저버 패턴은 객체의 상태 변화를 관찰하는 옵저버들을 객체에 등록하고,<br>
+상태 변화가 발생할 때마다 메서드 등을 통해서 객체가 직접 옵저버들에게 통지하는 디자인 패턴입니다.<br>
+
 ### Subject클래스에 대해 설명
 Subject클래스는 Observable클래스을 상속하고 Observer인터페이스를 구현하는 클래스입니다.<br>
 때문에 데이터 흐름을 발행할 수도 있고, 데이터를 구독할 수도 있습니다.<br>
@@ -58,6 +62,16 @@ Cold Observable은 옵저버가 subscribe()함수를 호출할 때 준비된 데
 Observable, Single, Maybe 등은 모두 차가운 Observable입니다.<br>
 <br>
 
+### RxJava의 map() vs flatMap()의 차이점
+`map()`함수는 1대1로 입력값을 다른 값으로 변환할 수 있는 함수입니다.<br>
+그래서 API 통신 후 어떤 가공이 더 필요할 때 사용할 수 있고<br>
+API 통신할 때 성공 응답 코드 외에 Exception을 던져서 나머지는 onError()로 전달하거나 할 때 등에 사용할 수 있습니다.<br>
+<br>
+`flatMap()`함수는 Observable을 리턴하는 특징이 있습니다.<br>
+그래서 제가 실제 서비스에 사용해 보진 않았지만 연속적으로 API를 호출해야 하는 경우에<br>
+예를 들면 로그인할때 토큰을 먼저 가져오는 API를 호출하고 성공했을때 회원 정보를 불러오는 API를 호출한다거나 하는 경우<br>
+사용할 수 있을 것 같습니다.<br>
+
 <B>RxJava의 map(), flatMap(), concatMap(), switchMap()의 차이점</B><br>
 모두 Observable로부터 받아온 데이터를 새로운 형태로 가공하는데 사용되는 함수입니다.<br>
 - map(): 1대1로 입력값을 다른값으로 변환<br>
@@ -77,10 +91,7 @@ Observable, Single, Maybe 등은 모두 차가운 Observable입니다.<br>
 <summary>RxJava</summary>
 <div markdown="1">
 <br>
-<B>옵저버 패턴(Observer Pattern)에 대해서 설명</B><br>
-옵저버 패턴은 객체의 상태 변화를 관찰하는 옵저버들을 객체에 등록하고,<br>
-상태 변화가 발생할 때마다 메서드 등을 통해서 객체가 직접 옵저버들에게 통지하는 디자인 패턴입니다.<br>
-<br>
+
 
 
 <B>RxJava를 사용한 이유</B><br>
