@@ -146,7 +146,8 @@ Retrofit에 suspend 키워드를 붙이면 내부적으로 euqueue메서드를 �
 - onResponse에서 continuation.resume()을 호출함
 - 그 외에 실패할 경우 continuation.resumeWithException()을 호출함
 
-
+### viewModelScope
+- supervisorJob:
 
 ### RecyclerView 관련
 - ListAdapter말고 그냥 recyclerview adapter 구현시, 데이터 변경할 때 notifyDataSetChanged()를 부르면 리스트를 전체 다 바꿔야 하는 단점이 있다
