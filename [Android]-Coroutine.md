@@ -1,3 +1,15 @@
+### Job에 대해 설명
+- 아무것도 반환하지 않는 백그라운드 작업에 사용된다
+- Job은 이전 상태로 돌아가지 않는다
+
+### Deferred에 대해 설명
+- 
+
+### launch vs async (둘다 비동기)
+- `launch`
+- `async`
+  - async블록에서 예외가 발생할 경우 예외는 결과에 첨부된다.
+  - await()을 호출하면 예외가 있을 경우 예외가 전파된다
 ### suspend 함수의 원리
 suspend 키워드를 붙이면 함수가 실행되다가 중간에 멈췄다가 다시 이 멈춘 시점부터 재개될 수 있는 함수가 됩니다.<br>
 이러한 일이 가능하기 위해서는 멈춤 시점의 상태를 저장할 수 있어야 하고 재개될 위치 역시 저장할 수 있어야 됩니다.<br>
@@ -9,8 +21,11 @@ functionA는 컴파일되면 switch문이 생기고 각 suspend 함수가 switch
 
 ### viewModelScope
 viewModelScope 안에 정의된 코루틴들은 ViewModel이 제거되었을 때 자동으로 취소되기 때문에 편리하다.
+ViewModel의 onCleard()가 호출될 때 이 스코프는 취소된다.
 
-### SupervisorJob?
+### SupervisorJob
+- supervisorJob의 children들은 독립적으로 실패할 수 있다.
+- child 중 하나가 실패하면 supervisorJob도 실패하나 다른 child들은 영향이 없다
 
 ### `동시성` vs `병렬성`
 `동시성`은 <U><B>단일 코어</B></U>에서 예를 들어 <U>2개 쓰레드(Thread A, Thread B)</U>가 번갈아가면서 작업을 수행하는 것을 말함<br>
