@@ -107,6 +107,46 @@ MainActivity에서 처음에 여러가지 초기화를 진행합니다.
 - 마커 누를 경우 마커 위치로 지도 중심이 이동
 - 검색을 하지 않았을 경우->
 
+### suspendCancellableCoroutine
+- suspendCoroutine처럼 coroutine을 일시정지한다
+- 그러나 CancellableContunuation을 제공하면서
+- 일시정지된 동안에 coroutine job이 취소되거나 완료될때 CancellationException을 던진다?
+
+### CancellableContinuation
+- invokeOnCancellation(handler: CompletionHandler): 이 continuation의 취소를 비동기적으로 호출할 핸들러를 등록한다
+
+### Continuation vs CancellableContinuation
+- `Continuation`: T타입의 value를 반환하는 중단점 후의 continuation(interface)
+  - [ 내부에 갖고 있는 함수들 ]
+  - CoroutineContext 변수
+  - resumeWith(result: Result<T>): 마지막 중단점의 리턴값으로서 성공 또는 실패 결과를 넘겨주면서 코루틴 실행을 재개함
+  - [ 확장 함수들 ]
+  - resume(value: T) = resumeWith(Result.success(value))
+  - resumeWithException(exception: Throwable) = resumeWith(Result.failure(exception))
+- `CancellableContinuation`
+  - [ 상태 변수들 ]
+  - isActive
+  - isCompleted
+  - isCancelled
+  - [ 함수들 ]
+  - public fun tryResume(value: T, idempotent: Any? = null): Any?
+  - public fun tryResume(value: T, idempotent: Any?, onCancellation: ((cause: Throwable) -> Unit)?): Any?
+  - public fun tryResumeWithException(exception: Throwable): Any?
+  - public fun completeResume(token: Any)
+  - public fun initCancellability()
+  - public fun cancel(cause: Throwable? = null): Boolean : continuation을 취소함. 취소되면 true를 반환
+  - public fun invokeOnCancellation(handler: CompletionHandler) : 이 continuation을 취소할때 동시에 호출할 핸들러를 등록
+  - public fun CoroutineDispatcher.resumeUndispatched(value: T)
+  - public fun CoroutineDispatcher.resumeUndispatchedWithException(exception: Throwable)
+  - public fun resume(value: T, onCancellation: ((cause: Throwable) -> Unit)?)
+  
+
+### Retrofit의 suspend 함수
+Retrofit에 suspend 키워드를 붙이면 내부적으로 euqueue메서드를 호출하고<br>
+- onResponse에서 continuation.resume()을 호출함
+- 그 외에 실패할 경우 continuation.resumeWithException()을 호출함
+
+
 
 ### RecyclerView 관련
 - ListAdapter말고 그냥 recyclerview adapter 구현시, 데이터 변경할 때 notifyDataSetChanged()를 부르면 리스트를 전체 다 바꿔야 하는 단점이 있다
