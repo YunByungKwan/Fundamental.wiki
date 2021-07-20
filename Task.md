@@ -58,6 +58,15 @@ MainActivity를 보면 크게 onClick함수들, listener, 마커 어뎁터가 �
 <br>
 
 ### Permission
+- `ACCESS_FINE_LOCATION`: GPS와 네트워크로 위치로 단말기 위치를 식별
+- `ACCESS_COARSE_LOCATION`: 네트워크를 이용해서 단말기 위치를 식별
+- 안드로이드 10(29)부터 백그라운드 위치 권한과 포그라운드 위치 권한이 나뉨
+- 항상 허용 - 백그라운드, 포그라운드 위치를 모두 허용한다는 의미
+- 앱 사용 중에만 허용 - 포그라운드 위치 권한만 허용한다는 의미
+- Android 11(30)
+  - 앱 사용 중에만 허용
+  - 이번만 허용
+  - 거부
 - 위치 권한(ACCESS_FINE_LOCATION)을 왜 요청해야 하는지?
   - 위험 권한이기 때문에
   - GPS를 사용하기 위해서
