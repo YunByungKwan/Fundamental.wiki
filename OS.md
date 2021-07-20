@@ -47,9 +47,11 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 
 ### `멀티 프로세스`보다 `멀티 쓰레드`가 Context Switching 비용이 더 적은 이유?
 - `멀티 프로세스`의 경우
-  - Context Switching 발생 시 메모리에 `code`, `data`, `heap`영역의 데이터들을 내리고 전환된 프로세스의 `code`, `data`, `heap` 영역 데이터를 새로 올려야 함
+  - Context Switching 발생 시 메모리에 `code`, `data`, `heap`, `stack` 영역의 데이터들을 내리고<br>
+    전환된 프로세스의 `code`, `data`, `heap`, `stack` 영역 데이터를 새로 올려야 함
   - CPU의 Register에 해당 프로세스의 PCB에 있는 Register들을 올려야 한다.
 - `멀티 쓰레드`의 경우
+  - `stack` 영역만 교체한다.
   - CPU의 Register에 해당 쓰레드의 Register들만 교체하면 된다.
 
 ### 싱글 코어(Single-Core) vs 멀티 코어(Multi-Core)
