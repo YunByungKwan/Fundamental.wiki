@@ -23,6 +23,13 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 ### `Context Switching`이란?
 `Context switching`은 현재 진행하고 있는 Task(Process, Thread)의 상태를 저장하고<br>
 그 다음 진행할 Task의 상태 값을 읽어서 적용하는 과정을 말합니다.<br>
+그래서 프로세스의 Context Switching 발생 시<br>
+CPU의 cache영역과 메모리에 기존 프로세스의 code, data, heap 영역의 데이터들을 내리고<br>
+전환된 프로세스의 code, data, heap영역 데이터를 새로 올리는 과정이 수행됩니다.<br>
+그리고 CPU register에 전환된 프로세스의 register가 올라갑니다.<br>
+이렇게 전환되는 과정을 오버헤드가 발생한다고 하고 이 동안은 CPU가 다른 일을 못하게 됩니다.<br>
+
+
 <br>
 좀 더 자세히 말하면, 하나의 프로세스가 실행 중인 상태에서 interrupt가 발생하면<br>
 현재 실행하고 있는 프로세스의 PCB 정보를 저장하고, 바로 다음 실행할 프로세스의 PCB 정보를 읽어 CPU의 Register에 적재합니다.<br>
@@ -31,7 +38,11 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 Task의 대부분의 정보는 Register에 저장되고 PCB(Process Control Block)로 관리되고 있습니다.<br>
 현재 실행하고 있는 Task의 PCB 정보를 저장하게 됩니다.<br>
 다음 실행할 Task의 PCB 정보를 읽어 Register에 적재하고 CPU가 이전에 진행했던 과정을 연속적으로 수행할 수 있습니다.<br>
-
+멀티 프로세스의 경우
+Context Switching 발생 시 CPU의 Cache영역과 메모리에 code, data, heap영역의 데이터들을 내리고 전환된 프로세스의 code, data, heap 영역 데이터를 새로 올려야 함
+CPU의 Register에 해당 프로세스의 Register들을 올려야 한다.
+멀티 쓰레드의 경우
+CPU의 Register에 해당 쓰레드의 Register들만 교체하면 된다.
 ![image](https://user-images.githubusercontent.com/51109517/123911086-49c73780-d9b6-11eb-94a9-a74b4dac3c09.png)
 
 위의 그림에서 PCB에 상태를 저장하고 다시 불러오는 과정(두 프로세스가 idle이 겹침)에서 오버헤드가 발생한다고 합니다.<br>
