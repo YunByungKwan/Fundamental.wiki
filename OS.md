@@ -24,8 +24,8 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 `Context switching`은 현재 진행하고 있는 Task(Process, Thread)의 상태를 저장하고<br>
 그 다음 진행할 Task의 상태 값을 읽어서 적용하는 과정을 말합니다.<br>
 그래서 프로세스의 Context Switching 발생 시<br>
-메모리에 기존 프로세스의 code, data, heap 영역의 데이터들을 내리고<br>
-전환된 프로세스의 code, data, heap영역 데이터를 새로 올리는 과정이 수행됩니다.<br>
+메모리에 기존 프로세스의 `code`, `data`, `heap`, `stack` 영역의 데이터들을 내리고<br>
+전환된 프로세스의 `code`, `data`, `heap`, `stack` 영역 데이터를 새로 올리는 과정이 수행됩니다.<br>
 그리고 CPU의 register에도 전환된 프로세스의 PCB에 있는 register블록으로 교체가 됩니다.<br>
 이렇게 전환되는 과정을 오버헤드가 발생한다고 하고 이 동안은 CPU가 다른 일을 못하게 됩니다.<br>
 
