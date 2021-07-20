@@ -92,8 +92,9 @@ StringBuffer 클래스의 거의 모든 함수에는 synchronized 키워드가 �
 따라서 StringBuffer는 멀티스레드 환경에서 안전하지만(Thread-safe), StringBuilder는 그렇지 않다.<br>
 그 대신, 성능은 StringBuilder가 StringBuffer보다 더 좋다.<br>
 
-### 자바의 synchronized 키워드에 대한 설명
-자바의 synchronized 키워드는 여러 개의 스레드가 1개의 자원에 접근하려고 할 때, 1개의 스레드 이외에 다른 스레드는 접근할 수 없도록 막는 역할을 합니다.<br>
+### 자바의 `synchronized` 키워드에 대한 설명
+자바의 `synchronized` 키워드는 멀티스레드 환경에서<br>
+스레드 동기화 시켜서 공유되는 데이터에 대해 Thread-safe하도록 보장해줍니다.<br>
 
 ### 자바의 final 키워드에 대한 설명
 자바의 final 키워드는 불변 상태임을 보장하는 키워드입니다.<br>
