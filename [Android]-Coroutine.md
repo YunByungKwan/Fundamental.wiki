@@ -27,6 +27,9 @@ ViewModel의 onCleard()가 호출될 때 이 스코프는 취소된다.
 - supervisorJob의 children들은 독립적으로 실패할 수 있다.
 - child 중 하나가 실패하면 supervisorJob도 실패하나 다른 child들은 영향이 없다
 
+- 코루틴 잡은 exception이 일어나면 부모와 자식 모두에게 전파된다
+- supervisorjob은 독립적으로 일어나게 됩니다
+
 ### `동시성` vs `병렬성`
 `동시성`은 <U><B>단일 코어</B></U>에서 예를 들어 <U>2개 쓰레드(Thread A, Thread B)</U>가 번갈아가면서 작업을 수행하는 것을 말함<br>
 동시에 처리되는 것처럼 보이지만 사실 단일 코어이기 때문에 Task #1, Task #2를 번갈아 가면서 수행하는 것임.<br>
