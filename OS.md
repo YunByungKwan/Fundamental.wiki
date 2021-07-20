@@ -21,11 +21,11 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 - ...
 
 ### `Context Switching`이란?
-Context switching은 현재 진행하고 있는 Task(Process, Thread)의 상태를 저장하고<br>
+`Context switching`은 현재 진행하고 있는 Task(Process, Thread)의 상태를 저장하고<br>
 그 다음 진행할 Task의 상태 값을 읽어서 적용하는 과정을 말합니다.<br>
 <br>
 좀 더 자세히 말하면, 하나의 프로세스가 실행 중인 상태에서 interrupt가 발생하면<br>
-현재 실행하고 있는 프로세스의 PCB 정보를 저장하고, 바로 다음 실행할 프로세스의 PCB 정보를 읽어 Register에 적재합니다.<br>
+현재 실행하고 있는 프로세스의 PCB 정보를 저장하고, 바로 다음 실행할 프로세스의 PCB 정보를 읽어 CPU의 Register에 적재합니다.<br>
 이때 PCB를 저장하고 불러오는 과정에서 오버헤드가 발생한다고 하고, 이 과정동안 CPU는 다른 일을 하지 못하게 됩니다.<br>
 <br>
 Task의 대부분의 정보는 Register에 저장되고 PCB(Process Control Block)로 관리되고 있습니다.<br>
