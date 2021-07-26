@@ -20,6 +20,8 @@ PCB에 저장된 정보는 아래와 같습니다.<br>
 - list of open files: 입출력 상태 정보
 - ...
 
+- PCB는 ready queue(Linked List)에서 관리된다
+
 ### `Context Switching`이란?
 `Context switching`은 현재 진행하고 있는 Task(Process, Thread)의 상태를 저장하고<br>
 그 다음 진행할 Task의 상태 값을 읽어서 적용하는 과정을 말합니다.<br>
