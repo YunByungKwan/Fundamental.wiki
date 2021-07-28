@@ -9,8 +9,10 @@
 
 ### `PCB(Process Control Block)`란?
 PCB는 프로세스의 메타 데이터를 저장하는 자료 구조를 말합니다.<br>
-PCB는 Linked List 형태로 관리되며 프로세스가 생성될 때마다 그 프로세스에 대한 PCB가 생성되고<br>
+Linux 커널에서 PCB는 이중 Linked List 형태로 관리되며<br>
+프로세스가 생성될 때마다 그 프로세스에 대한 PCB가 생성되고<br>
 프로세스가 완료되면 PCB는 제거됩니다.<br>
+그리고 커널은 현재 실행 중인 프로세스를 가리키는 포인터를 유지합니다.<br>
 PCB에 저장된 정보는 아래와 같습니다.<br>
 - process number: 프로세스 식별자(PID)
 - process state: 프로세스 상태
